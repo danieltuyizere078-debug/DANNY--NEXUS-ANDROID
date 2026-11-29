@@ -1,4 +1,12 @@
-
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./service-worker.js")
+      .then(() => console.log("DANNY NEXUS ready"))
+      .catch(error => console.log(error));
+  });
+}
+</script>
 
 <html lang="en">
 <head>
