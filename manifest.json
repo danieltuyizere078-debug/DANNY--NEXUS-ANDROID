@@ -1,0 +1,24 @@
+{
+  "id": "/DANNY--NEXUS-ANDROID/",
+  "name": "DANNY NEXUS",
+  "short_name": "DANNY NEXUS",
+  "description": "DANNY NEXUS is an intelligent digital platform for AI assistance, translation, education, business, creative studio and voice technology.",
+  "start_url": "/DANNY--NEXUS-ANDROID/",
+  "scope": "/DANNY--NEXUS-ANDROID/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#07111F",
+  "theme_color": "#07111F",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
