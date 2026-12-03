@@ -3,6 +3,9 @@
   "id": "/DANNY--NEXUS-ANDROID/",
   "name": "DANNY NEXUS",
   "short_name": "DANNY NEXUS",
+"lang": "en",
+"dir": "ltr",
+
   "description": "DANNY NEXUS is an intelligent digital platform for AI assistance, translation, education, business, creative studio and voice technology.",
   "start_url": "/DANNY--NEXUS-ANDROID/",
   "scope": "/DANNY--NEXUS-ANDROID/",
