@@ -3,265 +3,772 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#050b18">
+<meta name="theme-color" content="#07111F">
 <meta name="description" content="DANNY NEXUS - One Technology. Endless Possibilities.">
-<link rel="manifest" href="./manifest.json">
 <title>DANNY NEXUS</title>
+<link rel="manifest" href="manifest.json">
 
 <style>
-*{box-sizing:border-box}
-
-body{
-margin:0;
-font-family:Arial,sans-serif;
-background:#050b18;
-color:white;
-}
-
-header{
-padding:22px 15px;
-text-align:center;
-background:#08152b;
-border-bottom:2px solid #087bff;
-}
-
-.logo{
-font-size:30px;
-font-weight:bold;
-color:#168bff;
-letter-spacing:2px;
-}
-
-.tagline{color:#b8c9e5;font-size:13px}
-
-nav{
-display:flex;
-overflow-x:auto;
-background:#0b1930;
-padding:12px;
-gap:10px;
-}
-
-nav a{
-color:white;
-text-decoration:none;
-padding:10px;
-background:#10294b;
-border-radius:8px;
-white-space:nowrap;
-font-size:13px;
-}
-
-main{
-padding:18px;
-max-width:800px;
-margin:auto;
-}
-
-.hero{
-text-align:center;
-padding:30px 12px;
-background:linear-gradient(140deg,#102b50,#07101f);
-border:1px solid #1269d3;
-border-radius:15px;
-}
-
-.hero h1{
-font-size:29px;
-color:#168bff;
-}
-
-.hero p{
-color:#c4d5ee;
-line-height:1.6;
-}
-
-button{
-background:#087bff;
-color:white;
-border:0;
-border-radius:8px;
-padding:12px 18px;
-font-weight:bold;
-cursor:pointer;
-}
-
-h2{
-color:#168bff;
-margin-top:28px;
-}
-
-.grid{
-display:grid;
-grid-template-columns:repeat(2,1fr);
-gap:12px;
-}
-
-.card{
-background:#0d1c34;
-padding:17px;
-border:1px solid #183c68;
-border-radius:12px;
-}
-
-.card h3{color:#55aaff;margin-top:0}
-
-.card p{
-font-size:13px;
-color:#c2cde0;
-line-height:1.5;
-}
-
-input,textarea{
-width:100%;
-padding:13px;
-margin:7px 0;
-border-radius:8px;
-border:1px solid #24517f;
-background:#081326;
-color:white;
-}
-
-#result{
-background:#10294b;
-padding:12px;
-border-radius:8px;
-margin-top:10px;
-color:#c8e1ff;
-}
-
-footer{
-text-align:center;
-padding:25px;
-color:#8da4c4;
-font-size:12px;
-}
-
-@media(max-width:450px){
-.grid{grid-template-columns:1fr}
-}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:#07111F;color:#fff;min-height:100vh}
+header{padding:20px;background:linear-gradient(120deg,#10264a,#24134d);text-align:center}
+header h1{color:#55c8ff;font-size:27px;letter-spacing:2px}
+header p{font-size:12px;color:#d5e8ff;margin-top:7px}
+main{padding:15px;padding-bottom:90px;max-width:850px;margin:auto}
+h2{font-size:21px;margin:15px 0;color:#55c8ff}
+h3{margin:12px 0;color:#55c8ff}
+p{line-height:1.5}
+button{background:#087fc2;color:white;border:0;padding:12px 15px;border-radius:10px;font-weight:bold;cursor:pointer}
+button:active{opacity:.7}
+input,textarea,select{width:100%;padding:13px;margin:8px 0;background:#10243a;color:white;border:1px solid #31516d;border-radius:10px;font-size:15px}
+textarea{min-height:90px;resize:vertical}
+input[type=file]{padding:10px}
+.panel{display:none}
+.panel.active{display:block}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:15px}
+.service{background:#10243a;border:1px solid #244664;border-radius:14px;padding:18px 10px;text-align:center;min-height:105px;cursor:pointer}
+.service span{font-size:27px;display:block;margin-bottom:9px}
+.service strong{font-size:14px}
+.card{background:#10243a;border:1px solid #244664;border-radius:13px;padding:15px;margin:12px 0}
+.primary{width:100%;margin-top:8px}
+.secondary{background:#344a63}
+.small{font-size:12px;color:#a9bfd4}
+#chatMessages{height:350px;overflow-y:auto;background:#091827;border:1px solid #244664;border-radius:12px;padding:12px;margin:12px 0}
+.message{padding:11px;margin:8px 0;border-radius:10px;max-width:90%;white-space:pre-wrap;overflow-wrap:anywhere}
+.user{background:#075b91;margin-left:auto}
+.bot{background:#1b3045;margin-right:auto}
+.preview{width:100%;max-height:350px;object-fit:contain;border-radius:12px;margin-top:10px;background:#091827}
+nav{position:fixed;bottom:0;left:0;width:100%;background:#0d1d30;border-top:1px solid #31516d;display:flex;justify-content:space-around;padding:10px 2px;z-index:10}
+nav button{background:transparent;padding:8px 5px;font-size:11px}
+nav button span{display:block;font-size:19px;margin-bottom:3px}
+.actions{display:flex;gap:8px;flex-wrap:wrap}
+.actions button{flex:1}
+hr{border:0;border-top:1px solid #29425b;margin:15px 0}
+footer{text-align:center;color:#819bb4;font-size:11px;padding:20px}
 </style>
 </head>
 
 <body>
 
 <header>
-<div class="logo">DANNY NEXUS</div>
-<p class="tagline">One Technology. Endless Possibilities.</p>
-<p>Born in Rwanda, Built for the World.</p>
+<h1>DANNY NEXUS</h1>
+<p>One Technology. Endless Possibilities.</p>
 </header>
-
-<nav>
-<a href="#home">Home</a>
-<a href="#assistant">AI Assistant</a>
-<a href="#translate">Translator</a>
-<a href="#education">Education</a>
-<a href="#business">Business</a>
-<a href="#studio">Studio</a>
-</nav>
 
 <main>
 
-<section class="hero" id="home">
-<h1>Welcome to DANNY NEXUS</h1>
-<p>Your world of technology starts here.</p>
-<p>One platform. Many possibilities.</p>
-<button onclick="document.getElementById('assistant').scrollIntoView()">
-Get Started
-</button>
-</section>
-
-<h2>Explore Our Technology</h2>
+<!-- HOME -->
+<section id="home" class="panel active">
+<h2>Welcome to DANNY NEXUS</h2>
+<p>Your intelligent digital world.</p>
 
 <div class="grid">
-
-<div class="card" id="assistant">
-<h3>🤖 AI Assistant</h3>
-<p>Ask questions and explore intelligent assistance.</p>
-<button onclick="showDemo('AI Assistant')">Explore</button>
+<div class="service" onclick="showPanel('ai')"><span>🤖</span><strong>AI Assistant</strong></div>
+<div class="service" onclick="showPanel('social')"><span>🌍</span><strong>Social World</strong></div>
+<div class="service" onclick="showPanel('messages')"><span>💬</span><strong>Messenger</strong></div>
+<div class="service" onclick="showPanel('photo')"><span>📸</span><strong>AI Photo Studio</strong></div>
+<div class="service" onclick="showPanel('video')"><span>🎬</span><strong>Video Studio</strong></div>
+<div class="service" onclick="showPanel('translator')"><span>🌐</span><strong>Translator</strong></div>
+<div class="service" onclick="showPanel('education')"><span>📚</span><strong>Education</strong></div>
+<div class="service" onclick="showPanel('business')"><span>💼</span><strong>Business</strong></div>
+<div class="service" onclick="showPanel('design')"><span>🎨</span><strong>Creative Studio</strong></div>
+<div class="service" onclick="showPanel('voice')"><span>🎙️</span><strong>Voice Technology</strong></div>
+<div class="service" onclick="showPanel('documents')"><span>📄</span><strong>Documents</strong></div>
+<div class="service" onclick="showPanel('coding')"><span>💻</span><strong>Coding</strong></div>
+<div class="service" onclick="showPanel('research')"><span>🔎</span><strong>Research</strong></div>
+<div class="service" onclick="showPanel('stories')"><span>⭕</span><strong>Stories</strong></div>
+<div class="service" onclick="showPanel('groups')"><span>👥</span><strong>Groups</strong></div>
+<div class="service" onclick="showPanel('market')"><span>🛍️</span><strong>Marketplace</strong></div>
+<div class="service" onclick="showPanel('jobs')"><span>💼</span><strong>Jobs</strong></div>
+<div class="service" onclick="showPanel('events')"><span>📅</span><strong>Events</strong></div>
+<div class="service" onclick="showPanel('profile')"><span>👤</span><strong>My Profile</strong></div>
+<div class="service" onclick="showPanel('account')"><span>🔐</span><strong>Account</strong></div>
 </div>
+</section>
 
-<div class="card" id="translate">
-<h3>🌍 Translator</h3>
-<p>A future home for communication across languages.</p>
-<button onclick="showDemo('Translator')">Explore</button>
+<!-- AI ASSISTANT -->
+<section id="ai" class="panel">
+<h2>🤖 DANNY NEXUS AI</h2>
+<p>Ask questions, learn, create and get assistance.</p>
+<div id="chatMessages">
+<div class="message bot">Hello! Welcome to DANNY NEXUS AI. How can I help you?</div>
 </div>
+<textarea id="chatInput" placeholder="Write your message here..."></textarea>
+<button class="primary" id="sendDannyButton" onclick="sendDannyMessage()">Send Message</button>
+<button class="secondary primary" onclick="clearChat()">Clear Chat</button>
+</section>
 
-<div class="card" id="education">
-<h3>📚 Education</h3>
-<p>Learning resources and educational technology.</p>
-<button onclick="showDemo('Education')">Explore</button>
-</div>
-
-<div class="card" id="business">
-<h3>💼 Business</h3>
-<p>Ideas, business planning and entrepreneurship.</p>
-<button onclick="showDemo('Business')">Explore</button>
-</div>
-
-<div class="card" id="studio">
-<h3>🎬 Creative Studio</h3>
-<p>A future space for creative projects and media.</p>
-<button onclick="showDemo('Creative Studio')">Explore</button>
-</div>
-
+<!-- SOCIAL -->
+<section id="social" class="panel">
+<h2>🌍 DANNY SOCIAL WORLD</h2>
 <div class="card">
-<h3>🎙️ Voice Technology</h3>
-<p>Explore future voice-powered features.</p>
-<button onclick="showDemo('Voice Technology')">Explore</button>
+<h3>Create a post</h3>
+<textarea id="postInput" placeholder="What's happening?"></textarea>
+<button class="primary" onclick="createPost()">Publish Post</button>
 </div>
+<h3>Social Feed</h3>
+<div id="feed"></div>
+<p class="small">Demo: posts are saved on this device only. Online sharing needs a connected backend.</p>
+</section>
 
-</div>
+<!-- MESSAGES -->
+<section id="messages" class="panel">
+<h2>💬 DANNY MESSENGER</h2>
+<div id="messageList" class="card"></div>
+<textarea id="messageInput" placeholder="Write a message..."></textarea>
+<button class="primary" onclick="sendLocalMessage()">Send</button>
+<p class="small">Demo messages are stored on this device, not delivered to other users.</p>
+</section>
 
-<h2>Try DANNY NEXUS</h2>
+<!-- PHOTO -->
+<section id="photo" class="panel">
+<h2>📸 AI PHOTO STUDIO</h2>
+<p>Select a photo to preview it.</p>
+<input type="file" id="photoInput" accept="image/*">
+<img id="photoPreview" class="preview" alt="Photo preview" hidden>
+<textarea id="photoPrompt" placeholder="Describe the edit you want, e.g. Put me in a black suit while keeping my face unchanged."></textarea>
+<button class="primary" onclick="askPhotoAI()">Ask DANNY AI about this edit</button>
+<button class="secondary primary" onclick="downloadPhoto()">Download Preview</button>
+<p class="small">This version previews and downloads your selected photo. Actual AI clothing replacement and face-preserving editing require an image-editing service connection.</p>
+</section>
 
+<!-- VIDEO -->
+<section id="video" class="panel">
+<h2>🎬 VIDEO STUDIO</h2>
+<input type="file" id="videoInput" accept="video/*">
+<video id="videoPreview" class="preview" controls hidden></video>
+<textarea id="videoPrompt" placeholder="Describe the video you want to create or edit..."></textarea>
+<button class="primary" onclick="askTextAI('videoPrompt')">Ask AI for video ideas</button>
+<p class="small">Video selection and preview are available. AI video generation and editing need a connected service.</p>
+</section>
+
+<!-- TRANSLATOR -->
+<section id="translator" class="panel">
+<h2>🌐 TRANSLATOR</h2>
+<textarea id="translatorText" placeholder="Enter text to translate..."></textarea>
+<input id="translatorLanguage" placeholder="Translate into which language? e.g. English, Kinyarwanda">
+<button class="primary" onclick="translateText()">Translate</button>
+<div id="translatorResult" class="card"></div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education" class="panel">
+<h2>📚 EDUCATION</h2>
+<textarea id="educationPrompt" placeholder="Ask a question or enter a topic you want to learn..."></textarea>
+<button class="primary" onclick="askTextAI('educationPrompt')">Learn with AI</button>
+</section>
+
+<!-- BUSINESS -->
+<section id="business" class="panel">
+<h2>💼 BUSINESS ASSISTANT</h2>
+<textarea id="businessPrompt" placeholder="Describe your business idea or business challenge..."></textarea>
+<button class="primary" onclick="askTextAI('businessPrompt')">Get Business Help</button>
+</section>
+
+<!-- DESIGN -->
+<section id="design" class="panel">
+<h2>🎨 CREATIVE STUDIO</h2>
+<textarea id="designPrompt" placeholder="Describe a logo, poster, brand or creative idea..."></textarea>
+<button class="primary" onclick="askTextAI('designPrompt')">Develop My Idea</button>
+</section>
+
+<!-- VOICE -->
+<section id="voice" class="panel">
+<h2>🎙️ VOICE TECHNOLOGY</h2>
+<textarea id="voiceText" placeholder="Write text you want your phone to speak..."></textarea>
+<button class="primary" onclick="speakText()">Speak Text</button>
+<button class="secondary primary" onclick="stopSpeaking()">Stop Voice</button>
+</section>
+
+<!-- DOCUMENTS -->
+<section id="documents" class="panel">
+<h2>📄 DOCUMENT ASSISTANT</h2>
+<textarea id="documentsPrompt" placeholder="Ask AI to help write a letter, CV, report or document..."></textarea>
+<button class="primary" onclick="askTextAI('documentsPrompt')">Create Document</button>
+</section>
+
+<!-- CODING -->
+<section id="coding" class="panel">
+<h2>💻 CODING ASSISTANT</h2>
+<textarea id="codingPrompt" placeholder="Describe the code or programming problem you need help with..."></textarea>
+<button class="primary" onclick="askTextAI('codingPrompt')">Ask Coding AI</button>
+</section>
+
+<!-- RESEARCH -->
+<section id="research" class="panel">
+<h2>🔎 RESEARCH ASSISTANT</h2>
+<textarea id="researchPrompt" placeholder="What topic would you like help researching?"></textarea>
+<button class="primary" onclick="askTextAI('researchPrompt')">Research with AI</button>
+</section>
+
+<!-- STORIES -->
+<section id="stories" class="panel">
+<h2>⭕ STORIES</h2>
 <div class="card">
-<p>Andika ubutumwa bwawe:</p>
-
-<textarea id="message" rows="3"
-placeholder="Type your message here..."></textarea>
-
-<button onclick="sendMessage()">Send</button>
-
-<div id="result">
-Your demo response will appear here.
+<p>Stories feature foundation.</p>
+<input type="file" accept="image/*,video/*">
+<p class="small">Story publishing for other users will be enabled after online backend setup.</p>
 </div>
-</div>
+</section>
 
+<!-- GROUPS -->
+<section id="groups" class="panel">
+<h2>👥 GROUPS</h2>
+<input id="groupName" placeholder="Enter a group name">
+<button class="primary" onclick="createGroup()">Create Demo Group</button>
+<div id="groupList"></div>
+<p class="small">Groups are currently local demos.</p>
+</section>
+
+<!-- MARKET -->
+<section id="market" class="panel">
+<h2>🛍️ DANNY MARKETPLACE</h2>
+<input id="marketName" placeholder="Product name">
+<textarea id="marketDescription" placeholder="Product description and price"></textarea>
+<button class="primary" onclick="createMarketItem()">Add Demo Product</button>
+<div id="marketList"></div>
+<p class="small">No online payments or public listings are connected yet.</p>
+</section>
+
+<!-- JOBS -->
+<section id="jobs" class="panel">
+<h2>💼 JOB CENTER</h2>
+<textarea id="jobsPrompt" placeholder="Describe the job, CV or career help you need..."></textarea>
+<button class="primary" onclick="askTextAI('jobsPrompt')">Ask AI for Job Help</button>
+</section>
+
+<!-- EVENTS -->
+<section id="events" class="panel">
+<h2>📅 EVENTS</h2>
+<input id="eventName" placeholder="Event name">
+<input id="eventDate" type="date">
+<button class="primary" onclick="createEvent()">Save Demo Event</button>
+<div id="eventList"></div>
+</section>
+
+<!-- ACCOUNT -->
+<section id="account" class="panel">
+<h2>🔐 ACCOUNT</h2>
+<div class="card">
+<input id="accountName" placeholder="Your name">
+<input id="accountEmail" type="email" placeholder="Email address">
+<input id="accountPassword" type="password" placeholder="Create a password">
+<button class="primary" onclick="saveAccount()">Save Demo Profile</button>
+<p id="accountStatus" class="small"></p>
+</div>
+<p class="small">This is a local demo profile, not a secure online account. Do not use a real password here.</p>
+</section>
+
+<!-- PROFILE -->
+<section id="profile" class="panel">
+<h2>👤 MY PROFILE</h2>
+<div class="card">
+<h3 id="profileName">DANNY NEXUS USER</h3>
+<p id="profileEmail">Welcome to your digital world.</p>
+<p class="small">Free + Premium platform concept</p>
+</div>
+<button class="primary" onclick="showPanel('account')">Edit Profile</button>
+</section>
+
+<footer>DANNY NEXUS © 2026<br>One Technology. Endless Possibilities.</footer>
 </main>
 
-<footer>
-<p>DANNY NEXUS © 2026</p>
-<p>Born in Rwanda, Built for the World.</p>
-<p>Technology for Everyone.</p>
-<p>Prototype version — AI services are not connected yet.</p>
-</footer>
+<nav>
+<button onclick="showPanel('home')"><span>🏠</span>Home</button>
+<button onclick="showPanel('social')"><span>🌍</span>Social</button>
+<button onclick="showPanel('ai')"><span>🤖</span>AI</button>
+<button onclick="showPanel('messages')"><span>💬</span>Messages</button>
+<button onclick="showPanel('profile')"><span>👤</span>Profile</button>
+</nav>
 
 <script>
-function showDemo(name){
-document.getElementById("result").innerText =
-name + " is part of the DANNY NEXUS prototype. This feature is not connected yet.";
-document.getElementById("message").scrollIntoView();
+"use strict";
+
+/* DANNY NEXUS AI SERVER */
+const AI_SERVER = "https://script.google.com/macros/s/AKfycbx5tf11dGQgOCKs8tFQ9VHm4QhqF0uPyizXGTaIk1R4t0jxkY_vRbkLcLJHioMqR9pP8g/exec";
+
+function showPanel(id){
+  document.querySelectorAll(".panel").forEach(function(panel){
+    panel.classList.remove("active");
+  });
+  const target = document.getElementById(id);
+  if(target){
+    target.classList.add("active");
+    window.scrollTo(0,0);
+  }
+  if(id === "social") renderFeed();
+  if(id === "messages") renderMessages();
+  if(id === "groups") renderGroups();
+  if(id === "market") renderMarket();
+  if(id === "events") renderEvents();
 }
 
-function sendMessage(){
-let msg=document.getElementById("message").value;
-
-if(msg.trim()===""){
-document.getElementById("result").innerText="Please enter a message.";
-}else{
-document.getElementById("result").innerText=
-"Thank you! Your message has been received by this local demo. Real AI connection is coming in a future development stage.";
-}
+function addChatMessage(sender,message){
+  const area = document.getElementById("chatMessages");
+  const item = document.createElement("div");
+  item.className = "message " + (sender === "YOU" ? "user" : "bot");
+  item.textContent = sender + ": " + message;
+  area.appendChild(item);
+  area.scrollTop = area.scrollHeight;
 }
 
-if("serviceWorker" in navigator){
-window.addEventListener("load",()=>{
-navigator.serviceWorker.register("./service-worker.js")
-.then(()=>console.log("DANNY NEXUS ready"))
-.catch(error=>console.log(error));
+async function callDannyAI(message){
+  const response = await fetch(AI_SERVER,{
+    method:"POST",
+    headers:{"Content-Type":"text/plain;charset=utf-8"},
+    body:JSON.stringify({message:message})
+  });
+
+  if(!response.ok){
+    throw new Error("Server HTTP " + response.status);
+  }
+
+  const result = await response.json();
+
+  if(result.success === false){
+    throw new Error(result.error || "AI server returned an error.");
+  }
+
+  if(!result.reply){
+    throw new Error("AI server did not return a reply.");
+  }
+
+  return result.reply;
+}
+
+async function sendDannyMessage(){
+  const input = document.getElementById("chatInput");
+  const message = input.value.trim();
+
+  if(!message) return;
+
+  input.value = "";
+  addChatMessage("YOU",message);
+  const button = document.getElementById("sendDannyButton");
+  button.disabled = true;
+  button.textContent = "Please wait...";
+
+  try{
+    const reply = await callDannyAI(message);
+    addChatMessage("DANNY NEXUS AI",reply);
+  }catch(error){
+    addChatMessage("DANNY NEXUS AI","Could not connect to AI server. Please try again. Details: " + error.message);
+  }finally{
+    button.disabled = false;
+    button.textContent = "Send Message";
+  }
+}
+
+function clearChat(){
+  document.getElementById("chatMessages").innerHTML =
+    '<div class="message bot">Chat cleared. How can I help you?</div>';
+}
+
+async function askTextAI(inputId){
+  const field = document.getElementById(inputId);
+  const prompt = field.value.trim();
+  if(!prompt){
+    alert("Please enter your question first.");
+    return;
+  }
+
+  showPanel("ai");
+  addChatMessage("YOU",prompt);
+  addChatMessage("DANNY NEXUS AI","Working on your request...");
+
+  const area = document.getElementById("chatMessages");
+
+  try{
+    const reply = await callDannyAI(prompt);
+    area.lastElementChild.textContent = "DANNY NEXUS AI: " + reply;
+  }catch(error){
+    area.lastElementChild.textContent =
+      "DANNY NEXUS AI: Could not connect. " + error.message;
+  }
+}
+
+async function translateText(){
+  const text = document.getElementById("translatorText").value.trim();
+  const language = document.getElementById("translatorLanguage").value.trim();
+
+  if(!text || !language){
+    alert("Enter text and target language.");
+    return;
+  }
+
+  const result = document.getElementById("translatorResult");
+  result.textContent = "Translating...";
+
+  try{
+    const answer = await callDannyAI(
+      "Translate this text into " + language + ". Give only the translation:\n" + text
+    );
+    result.textContent = answer;
+  }catch(error){
+    result.textContent = "Translation failed: " + error.message;
+  }
+}
+
+/* PHOTO PREVIEW */
+let selectedPhotoURL = "";
+
+document.getElementById("photoInput").addEventListener("change",function(){
+  const file = this.files && this.files[0];
+  if(!file) return;
+
+  if(!file.type.startsWith("image/")){
+    alert("Please select an image.");
+    return;
+  }
+
+  if(selectedPhotoURL){
+    URL.revokeObjectURL(selectedPhotoURL);
+  }
+
+  selectedPhotoURL = URL.createObjectURL(file);
+  const preview = document.getElementById("photoPreview");
+  preview.src = selectedPhotoURL;
+  preview.hidden = false;
 });
+
+function askPhotoAI(){
+  const prompt = document.getElementById("photoPrompt").value.trim();
+  if(!selectedPhotoURL){
+    alert("Select a photo first.");
+    return;
+  }
+  if(!prompt){
+    alert("Describe the photo edit you want.");
+    return;
+  }
+
+  showPanel("ai");
+  document.getElementById("chatInput").value =
+    "I want to edit a photo. Please guide me: " + prompt +
+    ". I want my original face and identity preserved.";
 }
+
+function downloadPhoto(){
+  if(!selectedPhotoURL){
+    alert("Select a photo first.");
+    return;
+  }
+
+  const link = document.createElement("a");
+  link.href = selectedPhotoURL;
+  link.download = "danny-nexus-photo";
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+}
+
+/* VIDEO PREVIEW */
+let selectedVideoURL = "";
+
+document.getElementById("videoInput").addEventListener("change",function(){
+  const file = this.files && this.files[0];
+  if(!file) return;
+
+  if(!file.type.startsWith("video/")){
+    alert("Please select a video.");
+    return;
+  }
+
+  if(selectedVideoURL){
+    URL.revokeObjectURL(selectedVideoURL);
+  }
+
+  selectedVideoURL = URL.createObjectURL(file);
+  const video = document.getElementById("videoPreview");
+  video.src = selectedVideoURL;
+  video.hidden = false;
+});
+
+/* VOICE */
+function speakText(){
+  const text = document.getElementById("voiceText").value.trim();
+  if(!text){
+    alert("Write something first.");
+    return;
+  }
+
+  if(!("speechSynthesis" in window)){
+    alert("Text-to-speech is not supported by this browser.");
+    return;
+  }
+
+  window.speechSynthesis.cancel();
+  const utterance = new SpeechSynthesisUtterance(text);
+  utterance.lang = "en-US";
+  window.speechSynthesis.speak(utterance);
+}
+
+function stopSpeaking(){
+  if("speechSynthesis" in window){
+    window.speechSynthesis.cancel();
+  }
+}
+
+/* LOCAL SOCIAL FEED */
+function getStored(key){
+  try{
+    const value = localStorage.getItem(key);
+    return value ? JSON.parse(value) : [];
+  }catch(error){
+    return [];
+  }
+}
+
+function saveStored(key,value){
+  try{
+    localStorage.setItem(key,JSON.stringify(value));
+    return true;
+  }catch(error){
+    alert("Could not save. Device storage may be full.");
+    return false;
+  }
+}
+
+function createPost(){
+  const input = document.getElementById("postInput");
+  const content = input.value.trim();
+  if(!content){
+    alert("Write something first.");
+    return;
+  }
+
+  const posts = getStored("danny_posts");
+  posts.unshift({
+    id:Date.now(),
+    text:content,
+    likes:0,
+    date:new Date().toLocaleString()
+  });
+
+  if(saveStored("danny_posts",posts)){
+    input.value = "";
+    renderFeed();
+  }
+}
+
+function likePost(id){
+  const posts = getStored("danny_posts");
+  const post = posts.find(function(item){return item.id === id;});
+  if(post){
+    post.likes++;
+    saveStored("danny_posts",posts);
+    renderFeed();
+  }
+}
+
+function renderFeed(){
+  const feed = document.getElementById("feed");
+  const posts = getStored("danny_posts");
+  feed.innerHTML = "";
+
+  if(posts.length === 0){
+    feed.textContent = "No posts yet. Create your first post!";
+    return;
+  }
+
+  posts.forEach(function(post){
+    const card = document.createElement("div");
+    card.className = "card";
+
+    const content = document.createElement("p");
+    content.textContent = post.text;
+
+    const date = document.createElement("p");
+    date.className = "small";
+    date.textContent = post.date;
+
+    const like = document.createElement("button");
+    like.textContent = "❤️ Like (" + post.likes + ")";
+    like.onclick = function(){likePost(post.id);};
+
+    card.append(content,date,like);
+    feed.appendChild(card);
+  });
+}
+
+/* LOCAL MESSENGER DEMO */
+function sendLocalMessage(){
+  const input = document.getElementById("messageInput");
+  const text = input.value.trim();
+  if(!text) return;
+
+  const messages = getStored("danny_messages");
+  messages.push({text:text,date:new Date().toLocaleString()});
+
+  if(saveStored("danny_messages",messages)){
+    input.value = "";
+    renderMessages();
+  }
+}
+
+function renderMessages(){
+  const list = document.getElementById("messageList");
+  const messages = getStored("danny_messages");
+  list.innerHTML = "";
+
+  if(messages.length === 0){
+    list.textContent = "No messages yet.";
+    return;
+  }
+
+  messages.forEach(function(message){
+    const item = document.createElement("p");
+    item.textContent = "You: " + message.text + " (" + message.date + ")";
+    item.style.marginBottom = "12px";
+    list.appendChild(item);
+  });
+}
+
+/* GROUP DEMO */
+function createGroup(){
+  const input = document.getElementById("groupName");
+  const name = input.value.trim();
+  if(!name) return;
+
+  const groups = getStored("danny_groups");
+  groups.push(name);
+
+  if(saveStored("danny_groups",groups)){
+    input.value = "";
+    renderGroups();
+  }
+}
+
+function renderGroups(){
+  const list = document.getElementById("groupList");
+  list.innerHTML = "";
+  getStored("danny_groups").forEach(function(name){
+    const item = document.createElement("div");
+    item.className = "card";
+    item.textContent = "👥 " + name;
+    list.appendChild(item);
+  });
+}
+
+/* MARKETPLACE DEMO */
+function createMarketItem(){
+  const name = document.getElementById("marketName").value.trim();
+  const description = document.getElementById("marketDescription").value.trim();
+
+  if(!name || !description){
+    alert("Enter product name and description.");
+    return;
+  }
+
+  const items = getStored("danny_market");
+  items.unshift({name:name,description:description});
+
+  if(saveStored("danny_market",items)){
+    document.getElementById("marketName").value = "";
+    document.getElementById("marketDescription").value = "";
+    renderMarket();
+  }
+}
+
+function renderMarket(){
+  const list = document.getElementById("marketList");
+  list.innerHTML = "";
+
+  getStored("danny_market").forEach(function(item){
+    const card = document.createElement("div");
+    card.className = "card";
+
+    const title = document.createElement("h3");
+    title.textContent = item.name;
+
+    const description = document.createElement("p");
+    description.textContent = item.description;
+
+    card.append(title,description);
+    list.appendChild(card);
+  });
+}
+
+/* EVENTS DEMO */
+function createEvent(){
+  const name = document.getElementById("eventName").value.trim();
+  const date = document.getElementById("eventDate").value;
+
+  if(!name || !date){
+    alert("Enter event name and date.");
+    return;
+  }
+
+  const events = getStored("danny_events");
+  events.push({name:name,date:date});
+
+  if(saveStored("danny_events",events)){
+    document.getElementById("eventName").value = "";
+    document.getElementById("eventDate").value = "";
+    renderEvents();
+  }
+}
+
+function renderEvents(){
+  const list = document.getElementById("eventList");
+  list.innerHTML = "";
+
+  getStored("danny_events").forEach(function(event){
+    const card = document.createElement("div");
+    card.className = "card";
+    card.textContent = event.name + " — " + event.date;
+    list.appendChild(card);
+  });
+}
+
+/* LOCAL PROFILE DEMO */
+function saveAccount(){
+  const name = document.getElementById("accountName").value.trim();
+  const email = document.getElementById("accountEmail").value.trim();
+
+  if(!name || !email){
+    alert("Enter your name and email.");
+    return;
+  }
+
+  const profile = {name:name,email:email};
+
+  try{
+    localStorage.setItem("danny_profile",JSON.stringify(profile));
+    document.getElementById("accountStatus").textContent =
+      "Demo profile saved on this device.";
+    loadProfile();
+  }catch(error){
+    alert("Could not save profile.");
+  }
+}
+
+function loadProfile(){
+  try{
+    const profile = JSON.parse(localStorage.getItem("danny_profile") || "null");
+    if(profile){
+      document.getElementById("profileName").textContent = profile.name;
+      document.getElementById("profileEmail").textContent = profile.email;
+    }
+  }catch(error){}
+}
+
+/* INITIALIZE */
+document.addEventListener("DOMContentLoaded",function(){
+  renderFeed();
+  renderMessages();
+  renderGroups();
+  renderMarket();
+  renderEvents();
+  loadProfile();
+});
+
+document.getElementById("chatInput").addEventListener("keydown",function(event){
+  if(event.key === "Enter" && !event.shiftKey){
+    event.preventDefault();
+    sendDannyMessage();
+  }
+});
 </script>
 
 </body>
