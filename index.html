@@ -6,770 +6,2475 @@
 <meta name="theme-color" content="#07111F">
 <meta name="description" content="DANNY NEXUS - One Technology. Endless Possibilities.">
 <title>DANNY NEXUS</title>
-<link rel="manifest" href="manifest.json">
-
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
-body{font-family:Arial,sans-serif;background:#07111F;color:#fff;min-height:100vh}
-header{padding:20px;background:linear-gradient(120deg,#10264a,#24134d);text-align:center}
-header h1{color:#55c8ff;font-size:27px;letter-spacing:2px}
-header p{font-size:12px;color:#d5e8ff;margin-top:7px}
-main{padding:15px;padding-bottom:90px;max-width:850px;margin:auto}
-h2{font-size:21px;margin:15px 0;color:#55c8ff}
-h3{margin:12px 0;color:#55c8ff}
-p{line-height:1.5}
-button{background:#087fc2;color:white;border:0;padding:12px 15px;border-radius:10px;font-weight:bold;cursor:pointer}
-button:active{opacity:.7}
-input,textarea,select{width:100%;padding:13px;margin:8px 0;background:#10243a;color:white;border:1px solid #31516d;border-radius:10px;font-size:15px}
+:root{--bg:#07111F;--panel:#101e32;--panel2:#142640;--blue:#55c8ff;--purple:#8b5cf6;--text:#f4f7ff;--muted:#9aabc2;--border:#263b57;--danger:#ff5c70}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,sans-serif;padding-bottom:85px}
+header{position:relative;padding:22px 16px;background:linear-gradient(120deg,#10264a,#24134d);text-align:center;border-bottom:1px solid var(--border)}
+header h1{margin:0;color:var(--blue);font-size:27px;letter-spacing:2px}
+header p{margin:7px 0 0;color:#d5e5ff;font-size:13px}
+main{padding:15px;max-width:850px;margin:auto}
+.panel{display:none}.panel.active{display:block}
+h2{color:var(--blue);font-size:21px}h3{font-size:16px}
+.card{background:var(--panel);border:1px solid var(--border);border-radius:13px;padding:15px;margin:12px 0}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+.service{background:linear-gradient(145deg,#142943,#191a3d);border:1px solid var(--border);padding:17px 10px;border-radius:13px;text-align:center;min-height:95px;color:white;cursor:pointer}
+.service span{display:block;font-size:25px;margin-bottom:8px}
+button{border:0;border-radius:9px;padding:11px 14px;background:linear-gradient(100deg,#168bd5,#6848d8);color:white;font-weight:bold;cursor:pointer;margin:4px 2px}
+button.secondary{background:#263c58}button.danger{background:#a82d45}button:disabled{opacity:.5}
+input,textarea,select{width:100%;padding:12px;margin:7px 0;border-radius:9px;border:1px solid var(--border);background:#09182b;color:white;font-size:15px}
 textarea{min-height:90px;resize:vertical}
-input[type=file]{padding:10px}
-.panel{display:none}
-.panel.active{display:block}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:15px}
-.service{background:#10243a;border:1px solid #244664;border-radius:14px;padding:18px 10px;text-align:center;min-height:105px;cursor:pointer}
-.service span{font-size:27px;display:block;margin-bottom:9px}
-.service strong{font-size:14px}
-.card{background:#10243a;border:1px solid #244664;border-radius:13px;padding:15px;margin:12px 0}
-.primary{width:100%;margin-top:8px}
-.secondary{background:#344a63}
-.small{font-size:12px;color:#a9bfd4}
-#chatMessages{height:350px;overflow-y:auto;background:#091827;border:1px solid #244664;border-radius:12px;padding:12px;margin:12px 0}
-.message{padding:11px;margin:8px 0;border-radius:10px;max-width:90%;white-space:pre-wrap;overflow-wrap:anywhere}
-.user{background:#075b91;margin-left:auto}
-.bot{background:#1b3045;margin-right:auto}
-.preview{width:100%;max-height:350px;object-fit:contain;border-radius:12px;margin-top:10px;background:#091827}
-nav{position:fixed;bottom:0;left:0;width:100%;background:#0d1d30;border-top:1px solid #31516d;display:flex;justify-content:space-around;padding:10px 2px;z-index:10}
-nav button{background:transparent;padding:8px 5px;font-size:11px}
-nav button span{display:block;font-size:19px;margin-bottom:3px}
-.actions{display:flex;gap:8px;flex-wrap:wrap}
-.actions button{flex:1}
-hr{border:0;border-top:1px solid #29425b;margin:15px 0}
-footer{text-align:center;color:#819bb4;font-size:11px;padding:20px}
+.small{font-size:12px;color:var(--muted)}.muted{color:var(--muted)}
+.status{padding:10px;border-radius:8px;background:#142943;margin:8px 0;font-size:13px;overflow-wrap:anywhere}
+.chat-box{background:#09182b;border:1px solid var(--border);border-radius:12px;height:330px;overflow-y:auto;padding:12px}
+.message{padding:11px;border-radius:10px;margin:8px 0;max-width:90%;white-space:pre-wrap;overflow-wrap:anywhere}
+.user-message{background:#174b76;margin-left:auto}.ai-message{background:#192b45;margin-right:auto}
+.post-content{white-space:pre-wrap;overflow-wrap:anywhere}.comment{padding:9px;margin:7px 0;background:#0b1b30;border-radius:8px}
+.bottom-nav{position:fixed;bottom:0;left:0;right:0;background:#0c192b;border-top:1px solid var(--border);display:flex;justify-content:space-around;padding:8px 2px;z-index:10}
+.bottom-nav button{background:transparent;color:#c5d7ef;font-size:11px;padding:8px 5px;margin:0}
+.bottom-nav button.active{color:var(--blue)}
+footer{text-align:center;color:var(--muted);padding:20px;font-size:12px}
+.preview{max-width:100%;max-height:300px;display:block;margin:10px auto;border-radius:10px}
+.hidden{display:none!important}hr{border:0;border-top:1px solid var(--border);margin:15px 0}
+.avatar{width:120px;height:120px;border-radius:50%;object-fit:cover;border:3px solid var(--blue);display:block;margin:12px auto;background:#142943}
+.avatar-small{width:42px;height:42px;border-radius:50%;object-fit:cover;border:2px solid var(--blue);vertical-align:middle;margin-right:8px;flex-shrink:0}
+.profile-photo-area{text-align:center}.post-author{display:flex;align-items:center;gap:8px;margin-bottom:12px}
+.post-author-name{font-size:14px;font-weight:bold;color:#f4f7ff}
+.conversation-row{display:flex;align-items:center;gap:8px;background:#0b1b30;border:1px solid var(--border);padding:10px;border-radius:10px;margin:8px 0}
+.conversation-row .person-name{flex:1;overflow-wrap:anywhere}
+#activeChatHeader{display:flex;align-items:center;gap:8px;margin-bottom:12px;font-weight:bold}
+#privateMessages{height:350px}
+.market-photo{width:100%;max-height:260px;object-fit:contain;border-radius:10px;background:#09182b;margin-top:10px}
+.market-product{background:var(--panel);border:1px solid var(--border);border-radius:13px;padding:13px;margin:13px 0}
+.market-product h3{color:var(--blue);margin:10px 0}
+.market-price{font-size:19px;font-weight:bold;color:#55c8ff;margin:8px 0}
+.market-meta{font-size:12px;color:var(--muted);margin:7px 0}
+.market-description{white-space:pre-wrap;overflow-wrap:anywhere}
+.market-actions{display:flex;flex-wrap:wrap;gap:5px}
+
+/* STORIES */
+.story-create{background:linear-gradient(145deg,#142943,#191a3d);border:1px solid var(--border);border-radius:14px;padding:14px;margin:12px 0}
+.story-card{background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:13px;margin:13px 0}
+.story-author{display:flex;align-items:center;gap:9px;margin-bottom:10px}
+.story-author strong{font-size:14px}
+.story-media{width:100%;max-height:430px;object-fit:contain;border-radius:10px;background:#050b14;margin:8px 0}
+.story-text{font-size:20px;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere;background:linear-gradient(145deg,#142943,#30205a);padding:35px 16px;border-radius:12px;text-align:center;margin:10px 0}
+.story-caption{white-space:pre-wrap;overflow-wrap:anywhere;margin:9px 0}
+.story-meta{font-size:12px;color:var(--muted);margin:7px 0}
+.story-actions{display:flex;flex-wrap:wrap;gap:5px}
+
+/* GROUPS */
+.group-card{background:var(--panel);border:1px solid var(--border);border-radius:13px;padding:13px;margin:12px 0}
+.group-toolbar{display:flex;gap:6px;flex-wrap:wrap}
+.group-toolbar button{flex:1}
+.group-member-row{display:flex;align-items:center;gap:8px;padding:8px;border-bottom:1px solid var(--border)}
+.group-message{background:#192b45;border-radius:10px;padding:10px;margin:8px 0;white-space:pre-wrap;overflow-wrap:anywhere}
+.group-message.mine{background:#174b76;margin-left:12%}
+.group-message small{display:block;color:var(--muted);margin-top:5px}
+.group-chat-box{background:#09182b;border:1px solid var(--border);border-radius:12px;height:300px;overflow-y:auto;padding:10px}
+.group-card h3{color:var(--blue);margin-top:5px}
+
+/* CODING STUDIO */
+.coding-editor{width:100%;min-height:300px;font-family:monospace;font-size:14px;line-height:1.5;background:#050d19;color:#70e1ff;border:1px solid #345477;padding:14px;tab-size:2;white-space:pre;overflow:auto}
+.coding-preview{width:100%;height:350px;background:white;border:1px solid #345477;border-radius:10px}
+.coding-toolbar{display:flex;flex-wrap:wrap;gap:5px;margin:10px 0}
+.coding-toolbar button{flex:1}
+.coding-label{display:block;color:var(--blue);font-size:13px;margin-top:12px;font-weight:bold}
+.creative-toolbar{display:flex;flex-wrap:wrap;gap:6px}
+.creative-toolbar button{flex:1 1 130px;margin:2px}
+.event-item{background:#0b1b30;border:1px solid var(--border);border-radius:10px;padding:12px;margin:10px 0}
+.event-item h3{color:var(--blue);margin:0 0 8px}
+.event-item p{white-space:pre-wrap;overflow-wrap:anywhere;margin:6px 0}
+.event-actions{display:flex;flex-wrap:wrap;gap:5px}
+
+
+.creative-output{white-space:pre-wrap;overflow-wrap:anywhere;background:#09182b;border:1px solid var(--border);border-radius:10px;padding:13px;min-height:90px;margin-top:10px}
+.creative-tools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.creative-tool{background:#0b1b30;border:1px solid var(--border);border-radius:10px;padding:12px}
+.creative-tool strong{display:block;color:var(--blue);margin-bottom:5px}
+.creative-tool p{font-size:12px;color:var(--muted);margin:4px 0 9px}
+@media(max-width:420px){.creative-tools{grid-template-columns:1fr}}
+
 </style>
 </head>
-
 <body>
-
 <header>
 <h1>DANNY NEXUS</h1>
 <p>One Technology. Endless Possibilities.</p>
 </header>
 
 <main>
-
-<!-- HOME -->
 <section id="home" class="panel active">
 <h2>Welcome to DANNY NEXUS</h2>
-<p>Your intelligent digital world.</p>
-
+<p class="muted">Your world of technology, creativity and connection.</p>
 <div class="grid">
-<div class="service" onclick="showPanel('ai')"><span>🤖</span><strong>AI Assistant</strong></div>
-<div class="service" onclick="showPanel('social')"><span>🌍</span><strong>Social World</strong></div>
-<div class="service" onclick="showPanel('messages')"><span>💬</span><strong>Messenger</strong></div>
-<div class="service" onclick="showPanel('photo')"><span>📸</span><strong>AI Photo Studio</strong></div>
-<div class="service" onclick="showPanel('video')"><span>🎬</span><strong>Video Studio</strong></div>
-<div class="service" onclick="showPanel('translator')"><span>🌐</span><strong>Translator</strong></div>
-<div class="service" onclick="showPanel('education')"><span>📚</span><strong>Education</strong></div>
-<div class="service" onclick="showPanel('business')"><span>💼</span><strong>Business</strong></div>
-<div class="service" onclick="showPanel('design')"><span>🎨</span><strong>Creative Studio</strong></div>
-<div class="service" onclick="showPanel('voice')"><span>🎙️</span><strong>Voice Technology</strong></div>
-<div class="service" onclick="showPanel('documents')"><span>📄</span><strong>Documents</strong></div>
-<div class="service" onclick="showPanel('coding')"><span>💻</span><strong>Coding</strong></div>
-<div class="service" onclick="showPanel('research')"><span>🔎</span><strong>Research</strong></div>
-<div class="service" onclick="showPanel('stories')"><span>⭕</span><strong>Stories</strong></div>
-<div class="service" onclick="showPanel('groups')"><span>👥</span><strong>Groups</strong></div>
-<div class="service" onclick="showPanel('market')"><span>🛍️</span><strong>Marketplace</strong></div>
-<div class="service" onclick="showPanel('jobs')"><span>💼</span><strong>Jobs</strong></div>
-<div class="service" onclick="showPanel('events')"><span>📅</span><strong>Events</strong></div>
-<div class="service" onclick="showPanel('profile')"><span>👤</span><strong>My Profile</strong></div>
-<div class="service" onclick="showPanel('account')"><span>🔐</span><strong>Account</strong></div>
+<div class="service" onclick="showPanel('ai')"><span>🤖</span>AI Assistant</div>
+<div class="service" onclick="showPanel('social')"><span>🌍</span>Social World</div>
+<div class="service" onclick="showPanel('messenger')"><span>💬</span>Messenger</div>
+<div class="service" onclick="showPanel('photo')"><span>📸</span>AI Photo Studio</div>
+<div class="service" onclick="showPanel('video')"><span>🎬</span>Video Studio</div>
+<div class="service" onclick="showPanel('translator')"><span>🌐</span>Translator</div>
+<div class="service" onclick="showPanel('education')"><span>🎓</span>Education</div>
+<div class="service" onclick="showPanel('business')"><span>💼</span>Business</div>
+<div class="service" onclick="showPanel('creative')"><span>🎨</span>Creative Studio</div>
+<div class="service" onclick="showPanel('voice')"><span>🎙️</span>Voice Technology</div>
+<div class="service" onclick="showPanel('documents')"><span>📄</span>Documents</div>
+<div class="service" onclick="showPanel('coding')"><span>💻</span>Coding</div>
+<div class="service" onclick="showPanel('research')"><span>🔎</span>Research</div>
+<div class="service" onclick="showPanel('stories')"><span>📚</span>Stories</div>
+<div class="service" onclick="showPanel('groups')"><span>👥</span>Groups</div>
+<div class="service" onclick="showPanel('marketplace')"><span>🛍️</span>Marketplace</div>
+<div class="service" onclick="showPanel('jobs')"><span>💼</span>Jobs</div>
+<div class="service" onclick="showPanel('events')"><span>📅</span>Events</div>
+<div class="service" onclick="showPanel('profile')"><span>👤</span>My Profile</div>
+<div class="service" onclick="showPanel('account')"><span>🔐</span>Account</div>
 </div>
 </section>
 
-<!-- AI ASSISTANT -->
 <section id="ai" class="panel">
-<h2>🤖 DANNY NEXUS AI</h2>
-<p>Ask questions, learn, create and get assistance.</p>
-<div id="chatMessages">
-<div class="message bot">Hello! Welcome to DANNY NEXUS AI. How can I help you?</div>
-</div>
-<textarea id="chatInput" placeholder="Write your message here..."></textarea>
-<button class="primary" id="sendDannyButton" onclick="sendDannyMessage()">Send Message</button>
-<button class="secondary primary" onclick="clearChat()">Clear Chat</button>
+<button class="secondary" onclick="showPanel('home')">← Home</button>
+<h2>DANNY NEXUS AI</h2>
+<div id="chatMessages" class="chat-box"><div class="message ai-message">Hello! Welcome to DANNY NEXUS AI. How can I help you today?</div></div>
+<textarea id="chatInput" placeholder="Ask DANNY NEXUS AI anything..."></textarea>
+<button id="sendDannyButton" onclick="sendDannyMessage()">Send Message</button>
+<button class="secondary" onclick="clearChat()">Clear Chat</button>
+<div id="aiStatus" class="small"></div>
 </section>
 
-<!-- SOCIAL -->
 <section id="social" class="panel">
-<h2>🌍 DANNY SOCIAL WORLD</h2>
-<div class="card">
-<h3>Create a post</h3>
-<textarea id="postInput" placeholder="What's happening?"></textarea>
-<button class="primary" onclick="createPost()">Publish Post</button>
-</div>
-<h3>Social Feed</h3>
-<div id="feed"></div>
-<p class="small">Demo: posts are saved on this device only. Online sharing needs a connected backend.</p>
+<button class="secondary" onclick="showPanel('home')">← Home</button>
+<h2>🌍 Social World</h2>
+<div id="socialStatus" class="status">Connect your account to publish posts.</div>
+<div class="card"><h3>Create a Post</h3><textarea id="postInput" placeholder="What's on your mind?"></textarea><button onclick="createPost()">Publish Post</button></div>
+<h3>Community Feed</h3><div id="feedContainer">Loading posts...</div>
+<button class="secondary" onclick="renderFeed()">Refresh Feed</button>
 </section>
 
-<!-- MESSAGES -->
-<section id="messages" class="panel">
-<h2>💬 DANNY MESSENGER</h2>
-<div id="messageList" class="card"></div>
-<textarea id="messageInput" placeholder="Write a message..."></textarea>
-<button class="primary" onclick="sendLocalMessage()">Send</button>
-<p class="small">Demo messages are stored on this device, not delivered to other users.</p>
-</section>
-
-<!-- PHOTO -->
-<section id="photo" class="panel">
-<h2>📸 AI PHOTO STUDIO</h2>
-<p>Select a photo to preview it.</p>
-<input type="file" id="photoInput" accept="image/*">
-<img id="photoPreview" class="preview" alt="Photo preview" hidden>
-<textarea id="photoPrompt" placeholder="Describe the edit you want, e.g. Put me in a black suit while keeping my face unchanged."></textarea>
-<button class="primary" onclick="askPhotoAI()">Ask DANNY AI about this edit</button>
-<button class="secondary primary" onclick="downloadPhoto()">Download Preview</button>
-<p class="small">This version previews and downloads your selected photo. Actual AI clothing replacement and face-preserving editing require an image-editing service connection.</p>
-</section>
-
-<!-- VIDEO -->
-<section id="video" class="panel">
-<h2>🎬 VIDEO STUDIO</h2>
-<input type="file" id="videoInput" accept="video/*">
-<video id="videoPreview" class="preview" controls hidden></video>
-<textarea id="videoPrompt" placeholder="Describe the video you want to create or edit..."></textarea>
-<button class="primary" onclick="askTextAI('videoPrompt')">Ask AI for video ideas</button>
-<p class="small">Video selection and preview are available. AI video generation and editing need a connected service.</p>
-</section>
-
-<!-- TRANSLATOR -->
-<section id="translator" class="panel">
-<h2>🌐 TRANSLATOR</h2>
-<textarea id="translatorText" placeholder="Enter text to translate..."></textarea>
-<input id="translatorLanguage" placeholder="Translate into which language? e.g. English, Kinyarwanda">
-<button class="primary" onclick="translateText()">Translate</button>
-<div id="translatorResult" class="card"></div>
-</section>
-
-<!-- EDUCATION -->
-<section id="education" class="panel">
-<h2>📚 EDUCATION</h2>
-<textarea id="educationPrompt" placeholder="Ask a question or enter a topic you want to learn..."></textarea>
-<button class="primary" onclick="askTextAI('educationPrompt')">Learn with AI</button>
-</section>
-
-<!-- BUSINESS -->
-<section id="business" class="panel">
-<h2>💼 BUSINESS ASSISTANT</h2>
-<textarea id="businessPrompt" placeholder="Describe your business idea or business challenge..."></textarea>
-<button class="primary" onclick="askTextAI('businessPrompt')">Get Business Help</button>
-</section>
-
-<!-- DESIGN -->
-<section id="design" class="panel">
-<h2>🎨 CREATIVE STUDIO</h2>
-<textarea id="designPrompt" placeholder="Describe a logo, poster, brand or creative idea..."></textarea>
-<button class="primary" onclick="askTextAI('designPrompt')">Develop My Idea</button>
-</section>
-
-<!-- VOICE -->
-<section id="voice" class="panel">
-<h2>🎙️ VOICE TECHNOLOGY</h2>
-<textarea id="voiceText" placeholder="Write text you want your phone to speak..."></textarea>
-<button class="primary" onclick="speakText()">Speak Text</button>
-<button class="secondary primary" onclick="stopSpeaking()">Stop Voice</button>
-</section>
-
-<!-- DOCUMENTS -->
-<section id="documents" class="panel">
-<h2>📄 DOCUMENT ASSISTANT</h2>
-<textarea id="documentsPrompt" placeholder="Ask AI to help write a letter, CV, report or document..."></textarea>
-<button class="primary" onclick="askTextAI('documentsPrompt')">Create Document</button>
-</section>
-
-<!-- CODING -->
-<section id="coding" class="panel">
-<h2>💻 CODING ASSISTANT</h2>
-<textarea id="codingPrompt" placeholder="Describe the code or programming problem you need help with..."></textarea>
-<button class="primary" onclick="askTextAI('codingPrompt')">Ask Coding AI</button>
-</section>
-
-<!-- RESEARCH -->
-<section id="research" class="panel">
-<h2>🔎 RESEARCH ASSISTANT</h2>
-<textarea id="researchPrompt" placeholder="What topic would you like help researching?"></textarea>
-<button class="primary" onclick="askTextAI('researchPrompt')">Research with AI</button>
-</section>
-
-<!-- STORIES -->
-<section id="stories" class="panel">
-<h2>⭕ STORIES</h2>
-<div class="card">
-<p>Stories feature foundation.</p>
-<input type="file" accept="image/*,video/*">
-<p class="small">Story publishing for other users will be enabled after online backend setup.</p>
-</div>
-</section>
-
-<!-- GROUPS -->
-<section id="groups" class="panel">
-<h2>👥 GROUPS</h2>
-<input id="groupName" placeholder="Enter a group name">
-<button class="primary" onclick="createGroup()">Create Demo Group</button>
-<div id="groupList"></div>
-<p class="small">Groups are currently local demos.</p>
-</section>
-
-<!-- MARKET -->
-<section id="market" class="panel">
-<h2>🛍️ DANNY MARKETPLACE</h2>
-<input id="marketName" placeholder="Product name">
-<textarea id="marketDescription" placeholder="Product description and price"></textarea>
-<button class="primary" onclick="createMarketItem()">Add Demo Product</button>
-<div id="marketList"></div>
-<p class="small">No online payments or public listings are connected yet.</p>
-</section>
-
-<!-- JOBS -->
-<section id="jobs" class="panel">
-<h2>💼 JOB CENTER</h2>
-<textarea id="jobsPrompt" placeholder="Describe the job, CV or career help you need..."></textarea>
-<button class="primary" onclick="askTextAI('jobsPrompt')">Ask AI for Job Help</button>
-</section>
-
-<!-- EVENTS -->
-<section id="events" class="panel">
-<h2>📅 EVENTS</h2>
-<input id="eventName" placeholder="Event name">
-<input id="eventDate" type="date">
-<button class="primary" onclick="createEvent()">Save Demo Event</button>
-<div id="eventList"></div>
-</section>
-
-<!-- ACCOUNT -->
 <section id="account" class="panel">
-<h2>🔐 ACCOUNT</h2>
-<div class="card">
-<input id="accountName" placeholder="Your name">
-<input id="accountEmail" type="email" placeholder="Email address">
-<input id="accountPassword" type="password" placeholder="Create a password">
-<button class="primary" onclick="saveAccount()">Save Demo Profile</button>
-<p id="accountStatus" class="small"></p>
+<button class="secondary" onclick="showPanel('home')">← Home</button>
+<h2>Account System</h2><div id="accountStatus" class="status">Checking account...</div>
+<div id="authForms">
+<div class="card"><h3>Create Account</h3>
+<input id="signupName" placeholder="Full name">
+<input id="signupEmail" type="email" placeholder="Email address">
+<input id="signupPassword" type="password" placeholder="Password">
+<button onclick="dannySignUp()">Create Account</button></div>
+<div class="card"><h3>Login</h3>
+<input id="loginEmail" type="email" placeholder="Email address">
+<input id="loginPassword" type="password" placeholder="Password">
+<button onclick="dannyLogin()">Login</button>
+<button class="secondary" onclick="dannyForgotPassword()">Forgot Password?</button></div>
 </div>
-<p class="small">This is a local demo profile, not a secure online account. Do not use a real password here.</p>
+<div id="loggedInBox" class="card hidden"><h3>Account Connected</h3><p id="accountName"></p><p id="accountEmail" class="small"></p><button class="danger" onclick="dannyLogout()">Logout</button></div>
+<div id="resetPasswordBox" class="card hidden"><h3>Reset Password</h3><input id="newPassword" type="password" placeholder="Enter new password"><button onclick="dannyUpdatePassword()">Update Password</button></div>
 </section>
 
-<!-- PROFILE -->
 <section id="profile" class="panel">
-<h2>👤 MY PROFILE</h2>
-<div class="card">
-<h3 id="profileName">DANNY NEXUS USER</h3>
-<p id="profileEmail">Welcome to your digital world.</p>
-<p class="small">Free + Premium platform concept</p>
-</div>
-<button class="primary" onclick="showPanel('account')">Edit Profile</button>
+<button class="secondary" onclick="showPanel('home')">← Home</button><h2>My Profile</h2>
+<div class="card"><div class="profile-photo-area">
+<img id="profileAvatar" class="avatar hidden" alt="Profile Photo">
+<p id="profilePhotoMessage" class="small">Your profile photo will appear here.</p>
+<h3>Change Profile Photo</h3>
+<input type="file" id="profilePhotoInput" accept="image/*" onchange="previewProfilePhoto(event)">
+<img id="profilePhotoPreview" class="avatar hidden" alt="Selected Photo Preview">
+<button id="uploadProfilePhotoButton" onclick="uploadProfilePhoto()">Upload Profile Photo</button>
+<div id="profilePhotoStatus" class="status">Choose a photo to upload.</div>
+</div><hr>
+<p id="profileStatus">Please login to view your profile.</p><p id="profileName"></p><p id="profileEmail" class="small"></p>
+<hr><h3>Edit Display Name</h3><input id="editProfileName" placeholder="Enter your name">
+<button onclick="saveProfileName()">Save Profile Name</button></div>
 </section>
 
-<footer>DANNY NEXUS © 2026<br>One Technology. Endless Possibilities.</footer>
+<section id="translator" class="panel">
+<button class="secondary" onclick="showPanel('home')">← Home</button>
+<h2>🌍 DANNY NEXUS Translator</h2>
+<p class="muted">Translate text between languages using DANNY NEXUS AI.</p>
+<div class="card">
+<label for="translateSource"><strong>Translate from</strong></label>
+<select id="translateSource">
+<option value="Auto-detect">Auto-detect language</option>
+<option value="Kinyarwanda">Kinyarwanda</option><option value="English">English</option>
+<option value="French">French</option><option value="Kiswahili">Kiswahili</option>
+<option value="Kirundi">Kirundi</option><option value="Arabic">Arabic</option>
+<option value="German">German</option><option value="Spanish">Spanish</option>
+<option value="Portuguese">Portuguese</option><option value="Italian">Italian</option>
+<option value="Chinese (Simplified)">Chinese (Simplified)</option><option value="Japanese">Japanese</option>
+<option value="Korean">Korean</option><option value="Hindi">Hindi</option>
+<option value="Dutch">Dutch</option><option value="Russian">Russian</option>
+<option value="Turkish">Turkish</option><option value="Amharic">Amharic</option>
+<option value="Somali">Somali</option><option value="Luganda">Luganda</option>
+</select>
+<label for="translateTarget"><strong>Translate to</strong></label>
+<select id="translateTarget">
+<option value="English">English</option><option value="Kinyarwanda">Kinyarwanda</option>
+<option value="French">French</option><option value="Kiswahili">Kiswahili</option>
+<option value="Kirundi">Kirundi</option><option value="Arabic">Arabic</option>
+<option value="German">German</option><option value="Spanish">Spanish</option>
+<option value="Portuguese">Portuguese</option><option value="Italian">Italian</option>
+<option value="Chinese (Simplified)">Chinese (Simplified)</option><option value="Japanese">Japanese</option>
+<option value="Korean">Korean</option><option value="Hindi">Hindi</option>
+<option value="Dutch">Dutch</option><option value="Russian">Russian</option>
+<option value="Turkish">Turkish</option><option value="Amharic">Amharic</option>
+<option value="Somali">Somali</option><option value="Luganda">Luganda</option>
+</select>
+<label for="translateInput"><strong>Text to translate</strong></label>
+<textarea id="translateInput" placeholder="Type or paste the text you want to translate..."></textarea>
+<button id="translateButton" onclick="translateText()">🌐 Translate</button>
+<button class="secondary" onclick="clearTranslator()">Clear</button>
+<div id="translateStatus" class="status" aria-live="polite">Ready to translate.</div>
+<label for="translateResult"><strong>Translation</strong></label>
+<textarea id="translateResult" placeholder="Your translation will appear here..." readonly></textarea>
+<button id="copyTranslationButton" class="secondary" onclick="copyTranslation()">📋 Copy translation</button>
+</div>
+</section>
+
+<section id="photo" class="panel">
+<button class="secondary" onclick="showPanel('home')">← Home</button>
+<h2>AI Photo Studio</h2>
+<p class="muted">Upload a photo and describe the changes you want. AI will try to preserve your identity.</p>
+<input type="file" id="photoInput" accept="image/jpeg,image/png,image/webp" onchange="previewPhoto(event)">
+<img id="photoPreview" class="preview hidden" alt="Photo preview">
+<textarea id="photoPrompt" placeholder="Example: Change my clothes to a professional black suit. Keep my face, skin, eyes and identity unchanged."></textarea>
+<button id="editPhotoButton" onclick="askPhotoAI()">✨ Edit Photo with AI</button>
+<a id="photoDownload" class="hidden" download="danny-nexus-edited-photo.png">Download Edited Photo</a>
+<div id="photoResult" class="status">Choose a photo and describe the edit you want.</div>
+</section>
+
+<section id="video" class="panel">
+<button class="secondary" onclick="showPanel('home')">← Home</button><h2>Video Studio</h2>
+<p class="muted">Select and preview a video, then ask AI for editing ideas.</p>
+<input type="file" id="videoInput" accept="video/*" onchange="previewVideo(event)">
+<video id="videoPreview" class="preview hidden" controls></video>
+<textarea id="videoPrompt" placeholder="Describe the video you want to create or edit..."></textarea>
+<button onclick="askVideoAI()">Get Video Ideas</button><div id="videoResult" class="status"></div>
+</section>
+
+<section id="voice" class="panel">
+<button class="secondary" onclick="showPanel('home')">← Home</button>
+<h2>🎙️ DANNY NEXUS Voice Technology</h2>
+<p class="muted">Turn text into speech, dictate using your microphone, and control voice playback.</p>
+<div class="card">
+<h3>🔊 Text to Speech</h3>
+<label for="voiceText"><strong>Text to read aloud</strong></label>
+<textarea id="voiceText" placeholder="Write or paste text here. DANNY NEXUS will read it aloud..."></textarea>
+<label for="voiceLanguage"><strong>Voice language</strong></label>
+<select id="voiceLanguage" onchange="filterDannyVoices()">
+<option value="auto">Automatic / Device default</option><option value="en">English</option><option value="rw">Kinyarwanda</option><option value="fr">French</option><option value="sw">Kiswahili</option><option value="de">German</option><option value="ar">Arabic</option><option value="es">Spanish</option><option value="pt">Portuguese</option><option value="it">Italian</option><option value="ja">Japanese</option><option value="zh">Chinese</option><option value="hi">Hindi</option>
+</select>
+<label for="voiceChoice"><strong>Available device voice</strong></label>
+<select id="voiceChoice"><option value="">Device default voice</option></select>
+<div class="grid">
+<div><label for="voiceRate"><strong>Speed</strong></label><input id="voiceRate" type="range" min="0.5" max="2" step="0.1" value="1" oninput="document.getElementById('voiceRateValue').textContent=this.value+'x'"><span id="voiceRateValue" class="small">1x</span></div>
+<div><label for="voicePitch"><strong>Pitch</strong></label><input id="voicePitch" type="range" min="0" max="2" step="0.1" value="1" oninput="document.getElementById('voicePitchValue').textContent=this.value"><span id="voicePitchValue" class="small">1</span></div>
+</div>
+<label for="voiceVolume"><strong>Volume</strong></label><input id="voiceVolume" type="range" min="0" max="1" step="0.1" value="1" oninput="document.getElementById('voiceVolumeValue').textContent=Math.round(this.value*100)+'%'"><span id="voiceVolumeValue" class="small">100%</span>
+<div class="creative-toolbar">
+<button onclick="speakText()">▶ Speak</button><button class="secondary" onclick="pauseSpeaking()">Ⅱ Pause</button><button class="secondary" onclick="resumeSpeaking()">▶ Resume</button><button class="danger" onclick="stopSpeaking()">■ Stop</button>
+</div>
+<div id="voiceStatus" class="status" aria-live="polite">Ready. Available voices depend on your Android device and browser.</div>
+</div>
+<div class="card">
+<h3>🎤 Speech to Text</h3>
+<p class="small">Tap the microphone and speak. Your words will be added to the text box above. Microphone recognition depends on browser and device support.</p>
+<label for="voiceInputLanguage"><strong>Recognition language</strong></label>
+<select id="voiceInputLanguage"><option value="en-US">English</option><option value="rw-RW">Kinyarwanda</option><option value="fr-FR">French</option><option value="sw-KE">Kiswahili</option><option value="de-DE">German</option><option value="ar-SA">Arabic</option><option value="es-ES">Spanish</option><option value="pt-PT">Portuguese</option><option value="it-IT">Italian</option><option value="ja-JP">Japanese</option><option value="zh-CN">Chinese</option><option value="hi-IN">Hindi</option></select>
+<button id="voiceMicButton" onclick="toggleDannyRecognition()">🎤 Start Listening</button><button class="secondary" onclick="clearVoiceText()">Clear Text</button>
+<div id="voiceInputStatus" class="status" aria-live="polite">Microphone is off.</div>
+</div>
+</section>
+
+<section id="messenger" class="panel">
+<button class="secondary" onclick="showPanel('home')">← Home</button><h2>💬 DANNY NEXUS Messenger</h2>
+<div id="messengerStatus" class="status">Login to start messaging.</div>
+<div id="messengerMain" class="hidden">
+<div class="card"><h3>🔎 Find People</h3><input id="userSearchInput" placeholder="Search by display name..."><button onclick="searchMessengerUsers()">Search Users</button><div id="userSearchResults"></div></div>
+<div class="card"><h3>💬 Your Conversations</h3><button class="secondary" onclick="loadConversations()">Refresh Conversations</button><div id="conversationList"></div></div>
+<div class="card"><div id="activeChatHeader">Select a person to start chatting.</div><div id="privateMessages" class="chat-box"></div><textarea id="privateMessageInput" placeholder="Write your message..." style="min-height:65px"></textarea><button id="sendPrivateMessageButton" onclick="sendPrivateMessage()">Send Message</button></div>
+</div>
+</section>
+
+<section id="education" class="panel">
+<button class="secondary" onclick="showPanel('home')">← Home</button>
+<h2>🎓 DANNY NEXUS Education</h2>
+<p class="muted">Learn step by step, practise, revise and prepare for exams with DANNY NEXUS AI.</p>
+<div class="card">
+<h3>Learning Assistant</h3>
+<label for="eduSubject">Subject or topic</label><input id="eduSubject" placeholder="e.g. Mathematics, English grammar, biology...">
+<label for="eduLevel">Education level</label><select id="eduLevel"><option>Primary school</option><option>Secondary school</option><option>TVET / Technical training</option><option>University / College</option><option>Professional skills</option><option>Beginner / Self-learning</option></select>
+<label for="eduTask">What do you want to do?</label><select id="eduTask"><option value="Teach me this topic step by step with examples and a short summary.">Learn a topic</option><option value="Create practice exercises with answers and explanations.">Practice exercises</option><option value="Create a quiz with answers at the end.">Quiz / Test</option><option value="Explain and solve my homework carefully, showing each step.">Homework help</option><option value="Create a structured revision guide and exam preparation plan.">Exam revision</option><option value="Create a weekly learning plan with daily activities.">Study timetable</option></select>
+<label for="eduLanguage">Answer language</label><select id="eduLanguage"><option>English</option><option>Kinyarwanda</option><option>French</option><option>Kiswahili</option><option>German</option></select>
+<textarea id="eduDetails" placeholder="Add your exact question, chapter, or instructions (optional)..."></textarea>
+<button id="eduButton" onclick="runDannyStudio('education')">✨ Learn with AI</button><div id="eduStatus" class="status">Enter a topic to begin.</div>
+</div>
+<div class="card"><h3>Learning result</h3><textarea id="eduOutput" placeholder="Your lesson, exercises or study plan will appear here..."></textarea><button class="secondary" onclick="copyStudioOutput('eduOutput')">Copy</button><button class="secondary" onclick="downloadStudioOutput('eduOutput','DANNY_NEXUS_Learning.txt')">Download lesson</button></div>
+</section>
+<section id="business" class="panel">
+<button class="secondary" onclick="showPanel('home')">← Home</button>
+<h2>💼 DANNY NEXUS Business Studio</h2>
+<p class="muted">Develop a business idea, plan costs, understand customers and prepare marketing content.</p>
+<div class="card">
+<h3>Business Builder</h3>
+<label for="businessTask">Choose a business tool</label><select id="businessTask"><option value="Create a practical business plan with executive summary, product or service, target customers, operations, marketing, risks and a realistic action plan.">Business plan</option><option value="Suggest 10 realistic low-cost business ideas and compare startup requirements, customers and risks.">Business ideas</option><option value="Prepare a simple startup budget, monthly operating costs, pricing approach and break-even explanation. Clearly state assumptions.">Budget and pricing</option><option value="Create a marketing strategy, brand message, social media content plan and sample advertisements.">Marketing plan</option><option value="Analyse the target market, customer needs, competitors, opportunities and risks. Mark unknown facts for verification.">Market research</option><option value="Create a sales strategy, customer service plan and practical growth roadmap.">Sales and growth plan</option></select>
+<label for="businessName">Business name (optional)</label><input id="businessName" placeholder="Your business or project name">
+<label for="businessIdea">What will the business sell or provide?</label><textarea id="businessIdea" placeholder="Describe your product, service or idea..."></textarea>
+<div class="form-row"><label for="businessCountry">Country / market</label><input id="businessCountry" value="Rwanda" placeholder="Country or target market"></div>
+<label for="businessBudget">Available startup budget (optional)</label><input id="businessBudget" placeholder="e.g. 30,000 RWF">
+<label for="businessCustomer">Target customers (optional)</label><input id="businessCustomer" placeholder="e.g. students, families, small businesses">
+<label for="businessLanguage">Output language</label><select id="businessLanguage"><option>English</option><option>Kinyarwanda</option><option>French</option><option>Kiswahili</option></select>
+<button id="businessButton" onclick="runDannyStudio('business')">🚀 Build with AI</button><div id="businessStatus" class="status">Describe your business idea to begin.</div>
+</div>
+<div class="card"><h3>Business result</h3><textarea id="businessOutput" placeholder="Your business plan or strategy will appear here..."></textarea><button class="secondary" onclick="copyStudioOutput('businessOutput')">Copy</button><button class="secondary" onclick="downloadStudioOutput('businessOutput','DANNY_NEXUS_Business_Plan.txt')">Download plan</button></div>
+<p class="small">Business projections are estimates, not guaranteed income. Verify local prices, regulations, taxes and market information before investing.</p>
+</section>
+<section id="creative" class="panel">
+<button class="secondary" onclick="showPanel('home')">← Home</button>
+<h2>🎨 DANNY NEXUS Creative Studio</h2>
+<p class="muted">A creative workspace for brands, social media, music, films and writing. Choose a tool, describe your idea and let DANNY NEXUS AI prepare a professional draft.</p>
+<div class="card">
+<h3>✨ Creative tools</h3>
+<div class="creative-tools">
+<div class="creative-tool"><strong>🎨 AI Graphic Design</strong><p>Logo concepts, brand identity, posters, flyers, banners and thumbnails.</p><button class="secondary" onclick="chooseCreativeTool('logo and brand identity','Create three professional logo concepts. For each give the concept name, symbol, typography, color palette with HEX codes, layout, meaning and a clear production-ready design brief.')">Logo Generator</button><button class="secondary" onclick="chooseCreativeTool('poster or flyer','Create a complete professional poster and flyer design: headline, subheadline, exact text layout, visual composition, color palette, typography, image direction and call to action.')">Poster & Flyer Maker</button><button class="secondary" onclick="chooseCreativeTool('AI image concept','Create a detailed image-generation prompt and art direction. Specify subject, composition, lighting, background, style, colors, aspect ratio and negative prompt.')">AI Image Generator</button></div>
+<div class="creative-tool"><strong>📱 Social Media Creator</strong><p>Posts, captions, campaign ideas, thumbnails and content calendars.</p><button class="secondary" onclick="chooseCreativeTool('social media post and caption','Create platform-ready social media content with a hook, caption, hashtags, call to action and visual direction.')">Create Social Content</button></div>
+<div class="creative-tool"><strong>🎵 Music & Audio Studio</strong><p>Original lyrics, jingles, song concepts, voice-over and audio scripts.</p><button class="secondary" onclick="chooseCreativeTool('original song lyrics','Create original lyrics or an audio concept with title, genre, mood, structure, verses, chorus and performance direction. Do not imitate an existing artist.')">Create Music / Audio</button></div>
+<div class="creative-tool"><strong>🎬 Film & Script Creator</strong><p>Stories, screenplays, scenes, dialogue and storyboards.</p><button class="secondary" onclick="chooseCreativeTool('film or video script','Develop a film concept with logline, synopsis, characters, scene-by-scene outline, dialogue sample and storyboard shot descriptions.')">Create Film / Script</button></div>
+<div class="creative-tool"><strong>✍️ Writing Studio</strong><p>Books, poems, speeches, advertisements and professional writing.</p><button class="secondary" onclick="chooseCreativeTool('professional writing','Write a polished piece with a clear structure, suitable tone and audience-specific language.')">Create Writing</button></div>
+</div></div>
+<div class="card">
+<h3>Build your creative project</h3>
+<label class="small" for="creativeType">Choose a project type</label>
+<select id="creativeType">
+<optgroup label="AI Graphic Design">
+<option value="logo and brand identity">Logo Generator — logo and brand identity</option>
+<option value="poster or flyer">Poster & Flyer Maker</option>
+<option value="banner and thumbnail design">Banner, YouTube Thumbnail or Cover</option>
+<option value="AI image concept">AI Image Generator — image prompt and art direction</option>
+</optgroup>
+<optgroup label="Social Media Creator">
+<option value="social media post and caption">Social media post and caption</option>
+<option value="social media campaign">Social media campaign</option>
+<option value="YouTube creator content">YouTube title, description and thumbnail concept</option>
+<option value="content calendar">Social media content calendar</option>
+</optgroup>
+<optgroup label="Music & Audio Studio">
+<option value="original song lyrics">Original song lyrics</option>
+<option value="jingle and advertising audio">Jingle and advertising audio script</option>
+<option value="voice-over script">Voice-over script</option>
+<option value="podcast concept">Podcast concept and episode script</option>
+</optgroup>
+<optgroup label="Film & Script Creator">
+<option value="film or video script">Film or video script</option>
+<option value="story or screenplay">Story or screenplay</option>
+<option value="storyboard">Storyboard and shot list</option>
+<option value="film scene and dialogue">Film scene and dialogue</option>
+</optgroup>
+<optgroup label="Writing Studio">
+<option value="poem">Poem</option>
+<option value="book or article">Book, article or chapter</option>
+<option value="speech">Speech</option>
+<option value="advertisement copy">Advertisement copy</option>
+<option value="business name and slogan">Business name and slogan</option>
+<option value="presentation">Presentation outline and slide content</option>
+</optgroup>
+<option value="custom creative project">Other creative project</option>
+</select>
+<textarea id="creativeInput" placeholder="Describe your brand or project, audience, language, style, colors, size and important details..."></textarea>
+<button id="createCreativeButton" onclick="createCreativeContent()">✨ Create with AI</button>
+<button class="secondary" onclick="clearCreativeStudio()">Clear</button>
+<div id="creativeStatus" class="status">Choose a tool and describe what you want to create.</div>
+<div id="creativeOutput" class="creative-output">Your latest creative draft will appear here after the AI responds.</div>
+<div class="creative-toolbar">
+<button class="secondary" onclick="saveCreativeDraft()">💾 Save Draft</button>
+<button class="secondary" onclick="downloadCreativeDraft()">⬇ Download Draft</button>
+<button class="secondary" onclick="copyCreativeDraft()">Copy Draft</button>
+</div>
+<p class="small">Important: these tools currently create written concepts, design specifications, prompts and scripts using your existing DANNY NEXUS AI service. They do not yet render finished logo/image files or generate playable audio/music. Real image and audio generation needs a compatible generation service connected to the backend. Your existing AI chat, photo editing, account and other services remain separate.</p>
+</div>
+</section>
+<section id="documents" class="panel">
+<button class="secondary" onclick="showPanel('home')">← Home</button>
+<h2>📄 DANNY NEXUS Documents</h2>
+<p class="muted">Create, edit, copy and download professional documents with DANNY NEXUS AI.</p>
+<div class="card">
+<label for="documentType">Document type</label>
+<select id="documentType">
+<option value="Professional letter">Professional letter</option>
+<option value="CV / Resume">CV / Resume</option>
+<option value="Cover letter">Cover letter</option>
+<option value="Business proposal">Business proposal</option>
+<option value="Business plan">Business plan</option>
+<option value="Project proposal">Project proposal</option>
+<option value="Report">Report</option>
+<option value="Invoice">Invoice</option>
+<option value="Meeting minutes">Meeting minutes</option>
+<option value="School assignment or essay">School assignment / Essay</option>
+<option value="Contract draft">Contract draft</option>
+<option value="Custom document">Other / Custom document</option>
+</select>
+<label for="documentTitle">Document title (optional)</label>
+<input id="documentTitle" type="text" placeholder="Enter document title">
+<label for="documentInput">Describe what you want the document to contain</label>
+<textarea id="documentInput" rows="5" placeholder="Example: Write a professional job application letter for a factory job in Germany. My experience is..."></textarea>
+<label for="documentLanguage">Output language</label>
+<select id="documentLanguage">
+<option>English</option><option>Kinyarwanda</option><option>French</option><option>Kiswahili</option><option>German</option><option>Arabic</option>
+</select>
+<button id="generateDocumentButton" onclick="generateDannyDocument()">✨ Generate Document</button>
+<div id="documentStatus" class="status">Describe your document, then tap Generate Document.</div>
+</div>
+<div class="card">
+<h3>Document editor</h3>
+<textarea id="documentOutput" rows="16" placeholder="Your generated document will appear here. You can edit it before downloading."></textarea>
+<div class="button-row">
+<button class="secondary" onclick="copyDannyDocument()">📋 Copy</button>
+<button class="secondary" onclick="downloadDannyDocument()">⬇ Download .txt</button>
+<button class="secondary" onclick="printDannyDocument()">🖨 Print / Save PDF</button>
+</div>
+<div id="documentSaveStatus" class="small"></div>
+</div>
+</section>
+
+<!-- CODING STUDIO IMPROVED -->
+<section id="coding" class="panel">
+<button class="secondary" onclick="showPanel('home')">← Home</button>
+<h2>💻 DANNY NEXUS Coding Studio</h2>
+<p class="muted">Write HTML, CSS or JavaScript, run your code and preview the result.</p>
+
+<div class="card">
+<h3>Code Editor</h3>
+<label class="coding-label" for="codingLanguage">Choose language</label>
+<select id="codingLanguage" onchange="changeCodingLanguage()">
+<option value="html">HTML</option>
+<option value="css">CSS</option>
+<option value="javascript">JavaScript</option>
+</select>
+<textarea id="codingEditor" class="coding-editor" spellcheck="false" placeholder="Write your code here..."></textarea>
+<div class="coding-toolbar">
+<button onclick="runCodingPreview()">▶ Run Code</button>
+<button class="secondary" onclick="saveCodingProject()">💾 Save</button>
+<button class="secondary" onclick="loadCodingProject()">📂 Load</button>
+<button class="danger" onclick="clearCodingEditor()">Clear</button>
+</div>
+<div id="codingStatus" class="status">Write code, then press Run Code.</div>
+<h3>Live Preview</h3>
+<iframe id="codingPreview" class="coding-preview" title="Coding preview" sandbox="allow-scripts"></iframe>
+</div>
+
+<div class="card">
+<h3>Ask DANNY NEXUS AI for Coding Help</h3>
+<textarea id="codingInput" placeholder="Describe the code you need or explain the coding problem..."></textarea>
+<button onclick="askTextAI('Help me with coding: '+document.getElementById('codingInput').value)">Ask Coding AI</button>
+</div>
+</section>
+
+<section id="research" class="panel">
+<button class="secondary" onclick="showPanel('home')">← Home</button>
+<h2>🔎 DANNY NEXUS Research Studio</h2>
+<p class="muted">Explore a topic, organize evidence and create a clear research report with DANNY NEXUS AI.</p>
+<div class="card">
+<label for="researchType"><strong>Research type</strong></label>
+<select id="researchType">
+<option value="General research report">General research report</option>
+<option value="Academic research">Academic research</option>
+<option value="Business and market research">Business and market research</option>
+<option value="Technology research">Technology research</option>
+<option value="社会 and community research">Social and community research</option>
+<option value="Historical research">Historical research</option>
+<option value="Scientific research overview">Scientific research overview</option>
+<option value="Project feasibility study">Project feasibility study</option>
+<option value="Comparative analysis">Comparative analysis</option>
+</select>
+<label for="researchDepth"><strong>Research depth</strong></label>
+<select id="researchDepth">
+<option value="Brief overview">Brief overview</option>
+<option value="Detailed analysis" selected>Detailed analysis</option>
+<option value="Comprehensive report">Comprehensive report</option>
+</select>
+<label for="researchLanguage"><strong>Output language</strong></label>
+<select id="researchLanguage">
+<option>English</option><option>Kinyarwanda</option><option>French</option><option>Kiswahili</option><option>German</option>
+</select>
+<label for="researchInput"><strong>Research question or topic</strong></label>
+<textarea id="researchInput" placeholder="Example: Research the opportunities and challenges of using AI in education in Rwanda. Include practical examples and recommendations."></textarea>
+<label for="researchRequirements"><strong>Extra requirements (optional)</strong></label>
+<textarea id="researchRequirements" placeholder="Example: Focus on Rwanda, include advantages and disadvantages, compare options, or target a specific audience..." style="min-height:65px"></textarea>
+<button id="researchButton" onclick="generateDannyResearch()">🔎 Generate Research</button>
+<button class="secondary" onclick="clearDannyResearch()">Clear</button>
+<div id="researchStatus" class="status" aria-live="polite">Ready to research.</div>
+</div>
+<div class="card">
+<h3>Research Report</h3>
+<textarea id="researchOutput" placeholder="Your research report will appear here. You can edit it." style="min-height:280px"></textarea>
+<button class="secondary" onclick="copyDannyResearch()">📋 Copy Report</button>
+<button class="secondary" onclick="downloadDannyResearch()">⬇️ Download Report</button>
+<button class="secondary" onclick="printDannyResearch()">🖨️ Print / Save PDF</button>
+<div id="researchSaveStatus" class="small" aria-live="polite"></div>
+</div>
+<div class="card"><strong>Research quality reminder</strong><p class="small">AI-generated information may contain errors. Verify important facts, statistics, dates and references using reliable original sources. If live sources have not been checked, the report should say so instead of inventing citations.</p></div>
+</section>
+
+<section id="stories" class="panel">
+<button class="secondary" onclick="showPanel('home')">← Home</button>
+<h2>📚 DANNY NEXUS Stories</h2>
+<p class="muted">Share photos, videos or text with the community. Stories disappear after 24 hours.</p>
+<div id="storiesStatus" class="status">Login to publish your Story. You can view public Stories.</div>
+<div class="story-create">
+<h3>➕ Create a Story</h3>
+<label class="small">Choose Story type</label>
+<select id="storyType" onchange="changeStoryType()">
+<option value="image">Photo Story</option><option value="video">Video Story</option><option value="text">Text Story</option>
+</select>
+<div id="storyFileArea"><input type="file" id="storyFile" accept="image/jpeg,image/png,image/webp" onchange="previewStoryMedia(event)"></div>
+<img id="storyImagePreview" class="preview hidden" alt="Story image preview">
+<video id="storyVideoPreview" class="preview hidden" controls></video>
+<textarea id="storyCaption" placeholder="Write a caption or your Story..."></textarea>
+<button id="publishStoryButton" onclick="publishStory()">Publish Story</button>
+<div id="storyPublishStatus" class="small"></div>
+</div>
+<h3>🌍 Community Stories</h3>
+<button class="secondary" onclick="loadStories()">Refresh Stories</button>
+<div id="storiesContainer">Loading Stories...</div>
+</section>
+
+<section id="groups" class="panel">
+<button class="secondary" onclick="showPanel('home')">← Home</button>
+<h2>👥 DANNY NEXUS Groups</h2>
+<p class="muted">Create communities, discover people and chat together.</p>
+<div id="groupStatus" class="status">Login to create or join groups.</div>
+<div class="card">
+<h3>Create a Group</h3>
+<input id="groupName" maxlength="80" placeholder="Group name">
+<textarea id="groupDescription" maxlength="500" placeholder="Describe this group (optional)"></textarea>
+<button id="createGroupButton" onclick="createGroup()">Create Group</button>
+</div>
+<div class="card">
+<h3>Discover Groups</h3>
+<input id="groupSearch" placeholder="Search groups..." oninput="filterGroups()">
+<button class="secondary" onclick="loadGroups()">Refresh Groups</button>
+<div id="groupsList">Loading groups...</div>
+</div>
+<div id="groupDetails" class="card hidden">
+<h3 id="groupDetailsTitle">Group</h3>
+<p id="groupDetailsDescription" class="muted"></p>
+<p id="groupMembersCount" class="small"></p>
+<div class="group-toolbar">
+<button class="secondary" onclick="loadGroupMembers()">Refresh Members</button>
+<button class="secondary" onclick="loadGroupMessages()">Refresh Chat</button>
+<button id="leaveGroupButton" class="danger" onclick="leaveGroup()">Leave Group</button>
+<button id="deleteGroupButton" class="danger hidden" onclick="deleteGroup()">Delete Group</button>
+</div>
+<h3>Members</h3><div id="groupMembersList"></div>
+<hr><h3>Group Chat</h3>
+<div id="groupMessages" class="group-chat-box"></div>
+<textarea id="groupMessageInput" placeholder="Write a message..." style="min-height:65px"></textarea>
+<button id="sendGroupMessageButton" onclick="sendGroupMessage()">Send Message</button>
+</div>
+</section>
+
+<section id="marketplace" class="panel">
+<button class="secondary" onclick="showPanel('home')">← Home</button>
+<h2>🛍️ DANNY NEXUS Marketplace</h2>
+<p class="muted">Discover products and services shared by DANNY NEXUS users.</p>
+<div id="marketStatus" class="status">Marketplace is ready. Login to publish your listing.</div>
+<div class="card">
+<h3 id="marketFormTitle">Publish a Product or Service</h3>
+<input id="marketTitle" maxlength="120" placeholder="Product or service name">
+<textarea id="marketDescription" maxlength="3000" placeholder="Describe your product or service..."></textarea>
+<label class="small">Price</label>
+<input id="marketPrice" type="number" min="0" step="0.01" placeholder="Enter price">
+<select id="marketCurrency"><option value="RWF">RWF</option><option value="USD">USD</option></select>
+<select id="marketCategory">
+<option value="Other">Other</option><option value="Electronics">Electronics</option><option value="Clothing">Clothing</option><option value="Food">Food</option><option value="Home">Home</option><option value="Vehicles">Vehicles</option><option value="Services">Services</option><option value="Beauty">Beauty</option><option value="Agriculture">Agriculture</option>
+</select>
+<label class="small">Product photo (optional, JPG/PNG/WEBP, max 5 MB)</label>
+<input id="marketPhoto" type="file" accept="image/jpeg,image/png,image/webp" onchange="previewMarketPhoto(event)">
+<img id="marketPhotoPreview" class="market-photo hidden" alt="Product photo preview">
+<button id="publishMarketButton" onclick="publishMarketProduct()">Publish Listing</button>
+<button id="cancelMarketEditButton" class="secondary hidden" onclick="resetMarketForm()">Cancel Edit</button>
+</div>
+<div class="card">
+<h3>Find Products and Services</h3>
+<input id="marketSearch" placeholder="Search marketplace..." oninput="filterMarketplace()">
+<select id="marketFilter" onchange="filterMarketplace()">
+<option value="">All Categories</option><option value="Electronics">Electronics</option><option value="Clothing">Clothing</option><option value="Food">Food</option><option value="Home">Home</option><option value="Vehicles">Vehicles</option><option value="Services">Services</option><option value="Beauty">Beauty</option><option value="Agriculture">Agriculture</option><option value="Other">Other</option>
+</select>
+</div>
+<h3>Marketplace Listings</h3><div id="marketList">Loading marketplace...</div>
+</section>
+
+<section id="jobs" class="panel">
+<button class="secondary" onclick="showPanel('home')">← Home</button>
+<h2>💼 DANNY NEXUS Jobs & Career</h2>
+<p class="muted">Prepare professional job applications, improve your CV and practise interviews. This assistant does not currently verify or publish live vacancies.</p>
+<div class="card">
+<h3>Career Assistant</h3>
+<label for="jobTask">Choose a career service</label><select id="jobTask"><option value="Create a professional, ATS-friendly CV using only the details provided. Do not invent experience, qualifications or contact details; use placeholders for missing information.">Create / improve my CV</option><option value="Write a tailored cover letter for the role described, using only supplied facts and placeholders for missing details.">Write a cover letter</option><option value="Draft a professional job application email and a clear subject line.">Job application email</option><option value="Prepare likely interview questions and strong example answers, plus practical interview tips.">Interview preparation</option><option value="Create a realistic job search strategy, search keywords, application checklist and weekly action plan.">Job search plan</option><option value="Help me identify suitable job categories and the qualifications or documents commonly required. Do not claim a vacancy is currently open.">Explore career options</option></select>
+<label for="jobRole">Job title / career</label><input id="jobRole" placeholder="e.g. Factory worker, teacher, actor, driver...">
+<label for="jobCountry">Country where you want to work</label><input id="jobCountry" placeholder="e.g. Rwanda, Germany, Canada...">
+<label for="jobExperience">Your education and experience</label><textarea id="jobExperience" placeholder="Write your education, skills, experience, languages and achievements. Do not include passwords or private ID numbers."></textarea>
+<label for="jobLanguage">Output language</label><select id="jobLanguage"><option>English</option><option>Kinyarwanda</option><option>French</option><option>Kiswahili</option><option>German</option></select>
+<button id="jobButton" onclick="runDannyStudio('jobs')">✨ Prepare my application</button><div id="jobStatus" class="status">Add your career details to begin.</div>
+</div>
+<div class="card"><h3>Career document / advice</h3><textarea id="jobOutput" placeholder="Your CV, letter or career guidance will appear here..."></textarea><button class="secondary" onclick="copyStudioOutput('jobOutput')">Copy</button><button class="secondary" onclick="downloadStudioOutput('jobOutput','DANNY_NEXUS_Career_Document.txt')">Download</button></div>
+<p class="small">Never pay a recruiter or share passport, bank, password or verification codes without independently checking the employer and recruitment agency.</p>
+</section>
+<section id="events" class="panel">
+<button class="secondary" onclick="showPanel('home')">← Home</button>
+<h2>📅 DANNY NEXUS Events</h2>
+<p class="muted">Create and keep a list of your upcoming events on this device.</p>
+<div class="card">
+<h3>Create an Event</h3>
+<input id="eventInput" maxlength="120" placeholder="Event name">
+<input id="eventDate" type="date">
+<input id="eventTime" type="time">
+<input id="eventLocation" maxlength="180" placeholder="Location or online meeting link">
+<textarea id="eventDescription" maxlength="1000" placeholder="Event details, agenda or description..."></textarea>
+<button id="saveEventButton" onclick="saveEvent()">➕ Save Event</button>
+<button class="secondary" onclick="clearEventForm()">Clear Form</button>
+<div id="eventStatus" class="small">Events are currently stored only in this browser on this device.</div>
+</div>
+<div class="card">
+<h3>Your Events</h3>
+<button class="secondary" onclick="renderEvents()">Refresh Events</button>
+<div id="eventList"></div>
+</div>
+<div class="card">
+<h3>Promote an Event with AI</h3>
+<p class="small">Use the Creative Studio to prepare an event announcement, invitation or social media campaign.</p>
+<button onclick="showPanel('creative');setCreativePrompt('Create an attractive event announcement and social media promotion. Include a title, date, location, description and call to action.')">Create Event Promotion</button>
+</div>
+</section>
 </main>
 
-<nav>
-<button onclick="showPanel('home')"><span>🏠</span>Home</button>
-<button onclick="showPanel('social')"><span>🌍</span>Social</button>
-<button onclick="showPanel('ai')"><span>🤖</span>AI</button>
-<button onclick="showPanel('messages')"><span>💬</span>Messages</button>
-<button onclick="showPanel('profile')"><span>👤</span>Profile</button>
+<nav class="bottom-nav">
+<button id="nav-home" class="active" onclick="showPanel('home')">🏠<br>Home</button>
+<button id="nav-social" onclick="showPanel('social')">🌍<br>Social</button>
+<button id="nav-ai" onclick="showPanel('ai')">🤖<br>AI</button>
+<button id="nav-messenger" onclick="showPanel('messenger')">💬<br>Messages</button>
+<button id="nav-profile" onclick="showPanel('profile')">👤<br>Profile</button>
 </nav>
+<footer>DANNY NEXUS © 2026</footer>
 
 <script>
-"use strict";
+/* CONFIGURATION */
+const AI_SERVER="https://script.google.com/macros/s/AKfycbz8t3zyaNqVHHatYxkV4BZorbsPXhp80eeJv11f78fA6eXloW8v77NK9B-mVpgF6PN5sQ/exec";
+const DANNY_SUPABASE_URL="https://rdvpktojdpfwclrlyuvd.supabase.co";
+const DANNY_SUPABASE_KEY="sb_publishable_zvOu8TiFg8pfBTHJQxKDOw_HCtpZWqN";
+const PROFILE_BUCKET="social-avatars";
+const MARKETPLACE_BUCKET="marketplace-images";
+const STORIES_BUCKET="stories-media";
+const MAX_PROFILE_PHOTO_SIZE=5*1024*1024;
+const MAX_AI_IMAGE_BASE64_SIZE=4*1024*1024;
+const MAX_MARKET_IMAGE_SIZE=5*1024*1024;
+const MAX_STORY_MEDIA_SIZE=50*1024*1024;
 
-/* DANNY NEXUS AI SERVER */
-const AI_SERVER = "https://script.google.com/macros/s/AKfycbx5tf11dGQgOCKs8tFQ9VHm4QhqF0uPyizXGTaIk1R4t0jxkY_vRbkLcLJHioMqR9pP8g/exec";
+let dannySupabase=null,currentUser=null,currentPhotoURL=null,currentVideoURL=null;
+let selectedProfilePhoto=null,profilePhotoPreviewURL=null,passwordRecoveryMode=false;
+let activeChatUser=null,activeChatProfile=null,messengerSubscription=null,messengerSearchTimer=null;
+let editingMarketProductId=null,marketPhotoPreviewURL=null,marketProductsCache=[];
+let storyPreviewURL=null,storyCache=[],viewedStoryIds=new Set();
+let groupCache=[],activeGroup=null,groupProfilesCache={};
+let notificationChannel=null,notificationCache=[];
+let codingSavedKey="danny_nexus_coding_project";
 
-function showPanel(id){
-  document.querySelectorAll(".panel").forEach(function(panel){
-    panel.classList.remove("active");
-  });
-  const target = document.getElementById(id);
-  if(target){
-    target.classList.add("active");
-    window.scrollTo(0,0);
-  }
-  if(id === "social") renderFeed();
-  if(id === "messages") renderMessages();
-  if(id === "groups") renderGroups();
-  if(id === "market") renderMarket();
-  if(id === "events") renderEvents();
+/* NAVIGATION */
+function showPanel(panelId){
+document.querySelectorAll(".panel").forEach(p=>p.classList.remove("active"));
+const panel=document.getElementById(panelId);
+if(panel)panel.classList.add("active");
+document.querySelectorAll(".bottom-nav button").forEach(b=>b.classList.remove("active"));
+const nav=document.getElementById("nav-"+panelId);
+if(nav)nav.classList.add("active");
+if(panelId==="social")renderFeed();
+if(panelId==="profile")refreshProfile();
+if(panelId==="messenger")initializeMessenger();
+if(panelId==="marketplace")loadMarketplace();
+if(panelId==="stories")loadStories();
+if(panelId==="groups")loadGroups();
+if(panelId==="notifications")loadNotifications();
+}
+function setText(id,value){
+const el=document.getElementById(id);
+if(el)el.textContent=value||"";
 }
 
-function addChatMessage(sender,message){
-  const area = document.getElementById("chatMessages");
-  const item = document.createElement("div");
-  item.className = "message " + (sender === "YOU" ? "user" : "bot");
-  item.textContent = sender + ": " + message;
-  area.appendChild(item);
-  area.scrollTop = area.scrollHeight;
+/* PUBLIC PROFILE */
+async function syncPublicProfile(){
+if(!currentUser||!dannySupabase)return null;
+const displayName=currentUser.user_metadata?.full_name||currentUser.email||"DANNY NEXUS USER";
+const avatarURL=currentUser.user_metadata?.avatar_url||null;
+const {error}=await dannySupabase.from("public_profiles").upsert({
+user_id:currentUser.id,display_name:displayName,avatar_url:avatarURL,updated_at:new Date().toISOString()
+},{onConflict:"user_id"});
+if(error){console.error(error);return error}
+return null;
 }
 
+/* SUPABASE */
+async function initializeSupabase(){
+try{
+if(!window.supabase||!window.supabase.createClient)throw new Error("Supabase library did not load.");
+dannySupabase=window.supabase.createClient(DANNY_SUPABASE_URL,DANNY_SUPABASE_KEY);
+window.dannySupabase=dannySupabase;
+dannySupabase.auth.onAuthStateChange((event,session)=>{
+currentUser=session?session.user:null;
+if(event==="PASSWORD_RECOVERY"){
+passwordRecoveryMode=true;
+document.getElementById("resetPasswordBox").classList.remove("hidden");
+showPanel("account");
+}
+setTimeout(async()=>{
+await refreshProfile();
+if(document.getElementById("messenger").classList.contains("active"))initializeMessenger();
+if(document.getElementById("marketplace").classList.contains("active"))loadMarketplace();
+if(document.getElementById("stories").classList.contains("active"))loadStories();
+if(document.getElementById("groups").classList.contains("active"))loadGroups();
+},0);
+});
+await checkCurrentSession();
+}catch(error){
+console.error(error);
+setText("accountStatus","Supabase connection error: "+error.message);
+}
+}
+async function checkCurrentSession(){
+if(!dannySupabase)return;
+const {data,error}=await dannySupabase.auth.getSession();
+if(error){setText("accountStatus",error.message);return}
+currentUser=data.session?data.session.user:null;
+await refreshProfile();
+}
+
+/* ACCOUNT */
+async function dannySignUp(){
+if(!dannySupabase)return alert("Supabase is not connected.");
+const name=document.getElementById("signupName").value.trim();
+const email=document.getElementById("signupEmail").value.trim();
+const password=document.getElementById("signupPassword").value;
+if(!name||!email||!password)return alert("Please fill in all fields.");
+if(password.length<6)return alert("Password must have at least 6 characters.");
+setText("accountStatus","Creating account...");
+const {data,error}=await dannySupabase.auth.signUp({email,password,options:{data:{full_name:name}}});
+if(error){setText("accountStatus",error.message);return}
+if(data.session){
+currentUser=data.user;
+const syncError=await syncPublicProfile();
+await refreshProfile();
+setText("accountStatus",syncError?"Account created, but public profile sync failed: "+syncError.message:"Your account has been created successfully.");
+}else{
+setText("accountStatus","Account request submitted. Check your email if confirmation is required.");
+}
+}
+async function dannyLogin(){
+if(!dannySupabase)return alert("Supabase is not connected.");
+const email=document.getElementById("loginEmail").value.trim();
+const password=document.getElementById("loginPassword").value;
+if(!email||!password)return alert("Enter email and password.");
+setText("accountStatus","Logging in...");
+const {data,error}=await dannySupabase.auth.signInWithPassword({email,password});
+if(error){setText("accountStatus",error.message);return}
+currentUser=data.user;
+const syncError=await syncPublicProfile();
+await refreshProfile();
+setText("accountStatus",syncError?"Login successful, but profile sync failed: "+syncError.message:"Login successful.");
+}
+async function dannyLogout(){
+if(!dannySupabase)return;
+const {error}=await dannySupabase.auth.signOut();
+if(error)return alert(error.message);
+currentUser=null;activeChatUser=null;activeChatProfile=null;selectedProfilePhoto=null;activeGroup=null;
+if(messengerSubscription){await dannySupabase.removeChannel(messengerSubscription);messengerSubscription=null}
+stopNotifications();
+if(profilePhotoPreviewURL){URL.revokeObjectURL(profilePhotoPreviewURL);profilePhotoPreviewURL=null}
+await refreshProfile();
+setText("accountStatus","You have logged out.");
+showPanel("home");
+}
+async function dannyForgotPassword(){
+if(!dannySupabase)return alert("Supabase is not connected.");
+const email=prompt("Enter your account email address:");
+if(!email)return;
+const redirectTo=window.location.origin+window.location.pathname;
+const {error}=await dannySupabase.auth.resetPasswordForEmail(email,{redirectTo});
+setText("accountStatus",error?error.message:"Password reset instructions have been requested. Check your email.");
+}
+async function dannyUpdatePassword(){
+if(!dannySupabase)return;
+const password=document.getElementById("newPassword").value;
+if(password.length<6)return alert("Password must have at least 6 characters.");
+const {error}=await dannySupabase.auth.updateUser({password});
+if(error){setText("accountStatus",error.message);return}
+passwordRecoveryMode=false;
+document.getElementById("resetPasswordBox").classList.add("hidden");
+document.getElementById("newPassword").value="";
+setText("accountStatus","Your password has been updated.");
+}
+async function refreshProfile(){
+const logged=!!currentUser;
+document.getElementById("authForms").classList.toggle("hidden",logged);
+document.getElementById("loggedInBox").classList.toggle("hidden",!logged);
+const avatar=document.getElementById("profileAvatar");
+const photoMessage=document.getElementById("profilePhotoMessage");
+if(!logged){
+setText("accountName","Not logged in");
+setText("accountEmail","");
+setText("profileStatus","Please login to view your profile.");
+setText("profileName","");
+setText("profileEmail","");
+if(avatar){avatar.removeAttribute("src");avatar.classList.add("hidden")}
+if(photoMessage)photoMessage.textContent="Login to manage your profile photo.";
+setText("socialStatus","Connect your account to publish posts.");
+const messengerMain=document.getElementById("messengerMain");
+if(messengerMain)messengerMain.classList.add("hidden");
+setText("messengerStatus","Please login to use Messenger.");
+setText("storiesStatus","Login to publish Stories. You can still view public Stories.");
+setText("groupStatus","Login to create or join groups.");
+stopNotifications();
+return;
+}
+const name=currentUser.user_metadata?.full_name||currentUser.email||"DANNY NEXUS USER";
+const avatarURL=currentUser.user_metadata?.avatar_url;
+setText("accountName","Welcome, "+name);
+setText("accountEmail",currentUser.email);
+setText("profileStatus","You are logged in.");
+setText("profileName","Name: "+name);
+setText("profileEmail","Email: "+currentUser.email);
+setText("socialStatus","You are connected. You can publish posts.");
+setText("storiesStatus","You are logged in. You can publish and view Stories.");
+setText("groupStatus","You are logged in. You can create, join and chat in groups.");
+const edit=document.getElementById("editProfileName");
+if(edit&&document.activeElement!==edit)edit.value=name;
+if(avatar){
+if(avatarURL){
+avatar.src=avatarURL;avatar.classList.remove("hidden");
+if(photoMessage)photoMessage.textContent="Your profile photo.";
+}else{
+avatar.removeAttribute("src");avatar.classList.add("hidden");
+if(photoMessage)photoMessage.textContent="No profile photo uploaded yet.";
+}
+}
+await syncPublicProfile();
+if(currentUser)subscribeNotifications();
+}
+
+/* PROFILE NAME */
+async function saveProfileName(){
+if(!currentUser||!dannySupabase)return alert("Please login first.");
+const name=document.getElementById("editProfileName").value.trim();
+if(!name)return alert("Enter your name.");
+const {data,error}=await dannySupabase.auth.updateUser({data:{full_name:name}});
+if(error)return alert("Could not update profile: "+error.message);
+currentUser=data.user;
+const syncError=await syncPublicProfile();
+await refreshProfile();
+if(syncError)alert("Your account name was updated, but public profile sync failed: "+syncError.message);
+else alert("Profile name updated successfully.");
+}
+
+/* PROFILE PHOTO */
+function previewProfilePhoto(event){
+const file=event.target.files&&event.target.files[0];
+if(!file)return;
+if(!file.type||!file.type.startsWith("image/")){alert("Please select a valid image.");event.target.value="";return}
+if(file.size>MAX_PROFILE_PHOTO_SIZE){alert("The photo is too large. Maximum size is 5 MB.");event.target.value="";return}
+selectedProfilePhoto=file;
+if(profilePhotoPreviewURL)URL.revokeObjectURL(profilePhotoPreviewURL);
+profilePhotoPreviewURL=URL.createObjectURL(file);
+const preview=document.getElementById("profilePhotoPreview");
+preview.src=profilePhotoPreviewURL;
+preview.classList.remove("hidden");
+setText("profilePhotoStatus","Photo selected. Press Upload Profile Photo to save it.");
+}
+async function uploadProfilePhoto(){
+if(!dannySupabase||!currentUser)return alert("Please login before uploading a profile photo.");
+if(!selectedProfilePhoto)return alert("Please choose a photo first.");
+const button=document.getElementById("uploadProfilePhotoButton");
+button.disabled=true;button.textContent="Uploading...";
+setText("profilePhotoStatus","Uploading your photo...");
+try{
+const file=selectedProfilePhoto;
+const extensionMap={"image/jpeg":"jpg","image/png":"png","image/webp":"webp","image/gif":"gif","image/avif":"avif"};
+const extension=extensionMap[file.type];
+if(!extension)throw new Error("Use JPG, PNG, WEBP, GIF or AVIF.");
+const filePath=currentUser.id+"/avatar-"+Date.now()+"."+extension;
+const {data,error}=await dannySupabase.storage.from(PROFILE_BUCKET).upload(filePath,file,{cacheControl:"3600",upsert:false,contentType:file.type});
+if(error)throw error;
+const {data:publicData}=dannySupabase.storage.from(PROFILE_BUCKET).getPublicUrl(data.path);
+const {data:updateData,error:updateError}=await dannySupabase.auth.updateUser({data:{avatar_url:publicData.publicUrl}});
+if(updateError)throw updateError;
+currentUser=updateData.user;
+const syncError=await syncPublicProfile();
+if(syncError)throw syncError;
+selectedProfilePhoto=null;
+if(profilePhotoPreviewURL){URL.revokeObjectURL(profilePhotoPreviewURL);profilePhotoPreviewURL=null}
+document.getElementById("profilePhotoInput").value="";
+const preview=document.getElementById("profilePhotoPreview");
+preview.removeAttribute("src");preview.classList.add("hidden");
+await refreshProfile();
+setText("profilePhotoStatus","Profile photo uploaded successfully!");
+alert("Your profile photo has been uploaded successfully.");
+}catch(error){
+console.error(error);
+setText("profilePhotoStatus","Upload failed: "+(error.message||"Unknown error"));
+alert("Profile photo upload failed: "+(error.message||"Please try again."));
+}finally{
+button.disabled=false;button.textContent="Upload Profile Photo";
+}
+}
+
+/* AI ASSISTANT */
+function addChatMessage(text,type){
+const box=document.getElementById("chatMessages");
+const div=document.createElement("div");
+div.className="message "+(type==="user"?"user-message":"ai-message");
+div.textContent=String(text??"");
+box.appendChild(div);
+box.scrollTop=box.scrollHeight;
+}
 async function callDannyAI(message){
-  const response = await fetch(AI_SERVER,{
-    method:"POST",
-    headers:{"Content-Type":"text/plain;charset=utf-8"},
-    body:JSON.stringify({message:message})
-  });
-
-  if(!response.ok){
-    throw new Error("Server HTTP " + response.status);
-  }
-
-  const result = await response.json();
-
-  if(result.success === false){
-    throw new Error(result.error || "AI server returned an error.");
-  }
-
-  if(!result.reply){
-    throw new Error("AI server did not return a reply.");
-  }
-
-  return result.reply;
+const response=await fetch(AI_SERVER,{
+method:"POST",
+headers:{"Content-Type":"text/plain;charset=utf-8"},
+body:JSON.stringify({message:message})
+});
+const raw=await response.text();
+if(!response.ok)throw new Error("AI server HTTP "+response.status);
+let result;
+try{result=JSON.parse(raw)}catch(e){return raw}
+if(typeof result==="string")return result;
+if(result.success===false)throw new Error(result.error||result.message||"AI request failed.");
+return result.reply||result.response||result.text||result.message||JSON.stringify(result);
 }
-
 async function sendDannyMessage(){
-  const input = document.getElementById("chatInput");
-  const message = input.value.trim();
-
-  if(!message) return;
-
-  input.value = "";
-  addChatMessage("YOU",message);
-  const button = document.getElementById("sendDannyButton");
-  button.disabled = true;
-  button.textContent = "Please wait...";
-
-  try{
-    const reply = await callDannyAI(message);
-    addChatMessage("DANNY NEXUS AI",reply);
-  }catch(error){
-    addChatMessage("DANNY NEXUS AI","Could not connect to AI server. Please try again. Details: " + error.message);
-  }finally{
-    button.disabled = false;
-    button.textContent = "Send Message";
-  }
+const input=document.getElementById("chatInput");
+const message=input.value.trim();
+if(!message)return;
+addChatMessage(message,"user");
+input.value="";
+const button=document.getElementById("sendDannyButton");
+button.disabled=true;
+setText("aiStatus","DANNY NEXUS AI is thinking...");
+try{
+const answer=await callDannyAI(message);
+addChatMessage(answer,"ai");
+setText("aiStatus","Response received.");
+}catch(error){
+addChatMessage("Could not connect to AI server. Please try again. "+error.message,"ai");
+setText("aiStatus","Connection error.");
+}finally{button.disabled=false}
 }
-
 function clearChat(){
-  document.getElementById("chatMessages").innerHTML =
-    '<div class="message bot">Chat cleared. How can I help you?</div>';
+document.getElementById("chatMessages").innerHTML="";
+addChatMessage("Chat cleared. How can I help you?","ai");
+}
+async function askTextAI(promptText){
+if(!promptText||!promptText.trim())return alert("Enter your question first.");
+showPanel("ai");
+document.getElementById("chatInput").value=promptText;
+await sendDannyMessage();
 }
 
-async function askTextAI(inputId){
-  const field = document.getElementById(inputId);
-  const prompt = field.value.trim();
-  if(!prompt){
-    alert("Please enter your question first.");
-    return;
-  }
+/* JOBS, EDUCATION AND BUSINESS AI STUDIOS */
+async function runDannyStudio(kind){
+const config={
+ jobs:{topic:'jobRole',details:'jobExperience',language:'jobLanguage',task:'jobTask',output:'jobOutput',status:'jobStatus',button:'jobButton',label:'Career'},
+ education:{topic:'eduSubject',details:'eduDetails',language:'eduLanguage',task:'eduTask',output:'eduOutput',status:'eduStatus',button:'eduButton',label:'Education'},
+ business:{topic:'businessIdea',details:'businessName',language:'businessLanguage',task:'businessTask',output:'businessOutput',status:'businessStatus',button:'businessButton',label:'Business'}
+};
+const c=config[kind];if(!c)return;
+const topic=document.getElementById(c.topic).value.trim();
+const details=document.getElementById(c.details).value.trim();
+const language=document.getElementById(c.language).value;
+const task=document.getElementById(c.task).value;
+if(!topic){setText(c.status,kind==='education'?'Please enter a subject or topic.':kind==='jobs'?'Please enter a job title or career.':'Please describe your business idea.');document.getElementById(c.topic).focus();return;}
+let extra='';
+if(kind==='jobs')extra='Target country: '+document.getElementById('jobCountry').value+'\nEducation and experience: '+details;
+if(kind==='education')extra='Education level: '+document.getElementById('eduLevel').value+'\nAdditional question or instructions: '+details;
+if(kind==='business')extra='Business name: '+details+'\nCountry/market: '+document.getElementById('businessCountry').value+'\nStartup budget: '+document.getElementById('businessBudget').value+'\nTarget customers: '+document.getElementById('businessCustomer').value;
+const prompt='You are DANNY NEXUS '+c.label+' Assistant. '+task+'\nMain topic / role / idea: '+topic+'\n'+extra+'\nWrite the complete response in '+language+'. Be practical, clear and well structured. Do not invent facts, qualifications, experience, statistics, vacancies or sources. Clearly mark assumptions and information that needs verification. Use placeholders where personal details are missing.';
+const button=document.getElementById(c.button),output=document.getElementById(c.output);
+button.disabled=true;setText(c.status,'DANNY NEXUS AI is preparing your result...');output.value='';
+try{const answer=await callDannyAI(prompt);output.value=String(answer);setText(c.status,'Done. Review the result and edit it before using.');}
+catch(error){setText(c.status,'Could not generate the result: '+error.message);}
+finally{button.disabled=false;}
+}
+function copyStudioOutput(id){const el=document.getElementById(id);if(!el||!el.value.trim())return alert('There is no result to copy yet.');if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(el.value).then(()=>alert('Copied.')).catch(()=>{el.select();document.execCommand('copy');alert('Copied.');});}else{el.select();document.execCommand('copy');alert('Copied.');}}
+function downloadStudioOutput(id,filename){const el=document.getElementById(id);if(!el||!el.value.trim())return alert('There is no result to download yet.');const blob=new Blob([el.value],{type:'text/plain;charset=utf-8'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=filename;document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);}
 
-  showPanel("ai");
-  addChatMessage("YOU",prompt);
-  addChatMessage("DANNY NEXUS AI","Working on your request...");
-
-  const area = document.getElementById("chatMessages");
-
-  try{
-    const reply = await callDannyAI(prompt);
-    area.lastElementChild.textContent = "DANNY NEXUS AI: " + reply;
-  }catch(error){
-    area.lastElementChild.textContent =
-      "DANNY NEXUS AI: Could not connect. " + error.message;
-  }
+/* DANNY NEXUS RESEARCH STUDIO */
+async function generateDannyResearch(){
+const topic=document.getElementById("researchInput").value.trim();
+const extra=document.getElementById("researchRequirements").value.trim();
+const type=document.getElementById("researchType").value;
+const depth=document.getElementById("researchDepth").value;
+const language=document.getElementById("researchLanguage").value;
+const output=document.getElementById("researchOutput");
+const status=document.getElementById("researchStatus");
+const button=document.getElementById("researchButton");
+if(!topic){status.textContent="Please enter a research question or topic.";document.getElementById("researchInput").focus();return;}
+const prompt="Act as a careful research analyst. Prepare a "+depth.toLowerCase()+" in "+language+" for this research type: "+type+". Research topic/question: "+topic+". Additional requirements: "+(extra||"None provided")+". Structure the report with: 1. Title, 2. Executive summary, 3. Background and context, 4. Key findings, 5. Evidence and reasoning, 6. Opportunities or benefits, 7. Risks, limitations or challenges, 8. Practical examples where appropriate, 9. Recommendations, 10. Conclusion, 11. Further research questions. Be balanced and distinguish established facts from estimates or opinions. Do not invent statistics, quotations, studies, URLs, authors or citations. If you cannot verify a source or current fact, clearly mark it as needing verification and suggest what kind of reliable source should be consulted. State the date-sensitivity of any information that may have changed. Return the report only, in a readable format.";
+button.disabled=true;button.textContent="Researching...";status.textContent="DANNY NEXUS AI is preparing your research report...";
+try{
+const answer=await callDannyAI(prompt);
+if(!answer||!String(answer).trim())throw new Error("The AI returned an empty report.");
+output.value=String(answer).trim();status.textContent="Research report generated. Review facts and verify important sources before relying on it.";
+}catch(error){status.textContent="Research failed: "+(error.message||"Please try again.");}
+finally{button.disabled=false;button.textContent="🔎 Generate Research";}
+}
+function clearDannyResearch(){
+["researchInput","researchRequirements","researchOutput"].forEach(id=>{const el=document.getElementById(id);if(el)el.value="";});
+document.getElementById("researchStatus").textContent="Research workspace cleared.";
+document.getElementById("researchSaveStatus").textContent="";
+}
+function copyDannyResearch(){
+const output=document.getElementById("researchOutput");
+if(!output.value.trim())return alert("Generate or write a research report first.");
+const status=document.getElementById("researchSaveStatus");
+if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(output.value).then(()=>{status.textContent="Research report copied.";}).catch(()=>{output.select();document.execCommand("copy");status.textContent="Research report copied.";});}
+else{output.select();document.execCommand("copy");status.textContent="Research report copied.";}
+}
+function downloadDannyResearch(){
+const content=document.getElementById("researchOutput").value;
+if(!content.trim())return alert("Generate or write a research report first.");
+const blob=new Blob([content],{type:"text/plain;charset=utf-8"});
+const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download="danny-nexus-research-report.txt";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
+document.getElementById("researchSaveStatus").textContent="Research report download started.";
+}
+function printDannyResearch(){
+const content=document.getElementById("researchOutput").value;
+if(!content.trim())return alert("Generate or write a research report first.");
+const w=window.open("","_blank");if(!w)return alert("Allow pop-ups to print or save as PDF.");
+const safe=content.replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
+w.document.write("<!doctype html><html><head><meta charset='utf-8'><title>DANNY NEXUS Research Report</title><style>body{font:16px/1.6 Arial,sans-serif;max-width:850px;margin:35px auto;padding:20px;color:#111}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit}</style></head><body><pre>"+safe+"</pre></body></html>");w.document.close();w.focus();w.print();
 }
 
+/* DANNY NEXUS DOCUMENT STUDIO */
+async function generateDannyDocument(){
+const type=document.getElementById("documentType").value;
+const title=document.getElementById("documentTitle").value.trim();
+const brief=document.getElementById("documentInput").value.trim();
+const language=document.getElementById("documentLanguage").value;
+const output=document.getElementById("documentOutput");
+const status=document.getElementById("documentStatus");
+const button=document.getElementById("generateDocumentButton");
+if(!brief){status.textContent="Please describe the document you need.";document.getElementById("documentInput").focus();return;}
+button.disabled=true;button.textContent="Creating document...";status.textContent="DANNY NEXUS AI is preparing your document...";
+const prompt="Act as a professional document writer. Create a complete, clear and well-structured "+type+" in "+language+". "+(title?"Use this title: "+title+". ":"")+"Use the details and requirements below. Do not invent personal details, dates, prices, qualifications or facts; use clearly marked placeholders such as [Your name] where information is missing. Format it neatly with suitable headings and paragraphs. Return only the document, without explaining your process.\n\nREQUIREMENTS AND DETAILS:\n"+brief;
+try{
+const answer=await callDannyAI(prompt);
+if(!answer||!String(answer).trim())throw new Error("The AI returned an empty document.");
+output.value=String(answer).trim();status.textContent="Document created. You can edit, copy, download or print it.";
+}catch(error){status.textContent="Could not create the document: "+error.message;}
+finally{button.disabled=false;button.textContent="✨ Generate Document";}
+}
+function copyDannyDocument(){
+const output=document.getElementById("documentOutput");
+if(!output.value.trim())return alert("There is no document to copy yet.");
+if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(output.value).then(()=>{document.getElementById("documentSaveStatus").textContent="Document copied.";}).catch(()=>{output.select();document.execCommand("copy");document.getElementById("documentSaveStatus").textContent="Document copied.";});}
+else{output.select();document.execCommand("copy");document.getElementById("documentSaveStatus").textContent="Document copied.";}
+}
+function downloadDannyDocument(){
+const content=document.getElementById("documentOutput").value;
+if(!content.trim())return alert("Generate or write a document first.");
+const title=(document.getElementById("documentTitle").value.trim()||"danny-nexus-document").replace(/[^a-z0-9-_]+/gi,"-");
+const blob=new Blob([content],{type:"text/plain;charset=utf-8"});
+const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download=title+".txt";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
+document.getElementById("documentSaveStatus").textContent="Download started.";
+}
+function printDannyDocument(){
+const content=document.getElementById("documentOutput").value;
+if(!content.trim())return alert("Generate or write a document first.");
+const w=window.open("","_blank");
+if(!w)return alert("Allow pop-ups to print or save as PDF.");
+const safe=content.replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
+w.document.write("<!doctype html><html><head><meta charset='utf-8'><title> DANNY NEXUS Document</title><style>body{font:16px/1.6 Arial,sans-serif;max-width:800px;margin:40px auto;padding:20px;color:#111}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit}</style></head><body><pre>"+safe+"</pre></body></html>");w.document.close();w.focus();w.print();
+}
+document.getElementById("chatInput").addEventListener("keydown",function(e){
+if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();sendDannyMessage()}
+});
+
+/* SOCIAL FEED */
+async function createPost(){
+if(!currentUser)return alert("Please login before publishing a post.");
+const input=document.getElementById("postInput");
+const content=input.value.trim();
+if(!content)return alert("Write something first.");
+const syncError=await syncPublicProfile();
+if(syncError)return alert("Could not update your public profile: "+syncError.message);
+const {error}=await dannySupabase.from("posts").insert({user_id:currentUser.id,content});
+if(error)return alert("Could not publish post: "+error.message);
+input.value="";
+await renderFeed();
+}
+async function likePost(postId){
+if(!currentUser)return alert("Please login to like posts.");
+const {data:existing,error:checkError}=await dannySupabase.from("likes").select("id").eq("post_id",postId).eq("user_id",currentUser.id).maybeSingle();
+if(checkError)return alert(checkError.message);
+if(existing){
+const {error}=await dannySupabase.from("likes").delete().eq("post_id",postId).eq("user_id",currentUser.id);
+if(error)return alert(error.message);
+}else{
+const {error}=await dannySupabase.from("likes").insert({post_id:postId,user_id:currentUser.id});
+if(error)return alert(error.message);
+}
+await renderFeed();
+}
+async function sendComment(postId,inputId){
+if(!currentUser)return alert("Please login to comment.");
+const input=document.getElementById(inputId);
+const content=input.value.trim();
+if(!content)return alert("Write a comment first.");
+const {error}=await dannySupabase.from("comments").insert({post_id:postId,user_id:currentUser.id,content});
+if(error)return alert("Could not send comment: "+error.message);
+await renderFeed();
+}
+async function deleteComment(commentId){
+if(!currentUser)return alert("Please login first.");
+if(!confirm("Delete this comment?"))return;
+const {data,error}=await dannySupabase.from("comments").delete().eq("id",commentId).eq("user_id",currentUser.id).select("id");
+if(error)return alert("Could not delete comment: "+error.message);
+if(!data||!data.length)return alert("Comment was not deleted. Check your permissions.");
+await renderFeed();
+}
+async function deletePost(postId){
+if(!currentUser)return alert("Please login first.");
+if(!confirm("Are you sure you want to delete this post and its comments?"))return;
+const {data:ownedPost,error:checkError}=await dannySupabase.from("posts").select("id").eq("id",postId).eq("user_id",currentUser.id).maybeSingle();
+if(checkError)return alert(checkError.message);
+if(!ownedPost)return alert("You can only delete your own posts.");
+const {error:likesError}=await dannySupabase.from("likes").delete().eq("post_id",postId);
+if(likesError)return alert("Could not remove post likes: "+likesError.message);
+const {error:commentsError}=await dannySupabase.from("comments").delete().eq("post_id",postId);
+if(commentsError)return alert("Could not remove post comments: "+commentsError.message);
+const {error}=await dannySupabase.from("posts").delete().eq("id",postId).eq("user_id",currentUser.id);
+if(error)return alert("Could not delete post: "+error.message);
+await renderFeed();
+}
+async function renderFeed(){
+const container=document.getElementById("feedContainer");
+if(!container||!dannySupabase)return;
+container.textContent="Loading posts...";
+const {data:posts,error}=await dannySupabase.from("posts").select("*").order("created_at",{ascending:false});
+if(error){container.textContent="Could not load posts: "+error.message;return}
+if(!posts||posts.length===0){container.textContent="No posts yet. Be the first to publish!";return}
+const userIds=[...new Set(posts.map(p=>p.user_id).filter(Boolean))];
+const {data:profiles,error:profileError}=await dannySupabase.from("public_profiles").select("user_id,display_name,avatar_url").in("user_id",userIds);
+if(profileError){container.textContent="Could not load public profiles: "+profileError.message;return}
+const profileMap={};
+(profiles||[]).forEach(p=>profileMap[p.user_id]=p);
+const {data:likes,error:likesError}=await dannySupabase.from("likes").select("*");
+const {data:comments,error:commentsError}=await dannySupabase.from("comments").select("*");
+if(likesError||commentsError){container.textContent="Could not load likes or comments. Check your Supabase permissions.";return}
+container.innerHTML="";
+posts.forEach(post=>{
+const card=document.createElement("div");card.className="card";
+const author=document.createElement("div");author.className="post-author";
+const profile=profileMap[post.user_id];
+const authorAvatar=document.createElement("img");authorAvatar.className="avatar-small";authorAvatar.alt="User profile photo";authorAvatar.src=profile?.avatar_url||defaultAvatar();
+const authorName=document.createElement("span");authorName.className="post-author-name";authorName.textContent=profile?.display_name||"DANNY NEXUS USER";
+author.append(authorAvatar,authorName);
+const content=document.createElement("p");content.className="post-content";content.textContent=post.content||"";
+const date=document.createElement("p");date.className="small";date.textContent=post.created_at?new Date(post.created_at).toLocaleString():"";
+const postLikes=(likes||[]).filter(l=>String(l.post_id)===String(post.id));
+const postComments=(comments||[]).filter(c=>String(c.post_id)===String(post.id));
+const likedByMe=currentUser&&postLikes.some(l=>l.user_id===currentUser.id);
+const likeButton=document.createElement("button");likeButton.className="secondary";
+likeButton.textContent=(likedByMe?"❤️ Unlike":"🤍 Like")+" ("+postLikes.length+")";likeButton.onclick=()=>likePost(post.id);
+card.append(author,content,date,likeButton);
+if(currentUser&&post.user_id===currentUser.id){
+const deleteButton=document.createElement("button");deleteButton.className="danger";deleteButton.textContent="Delete Post";deleteButton.onclick=()=>deletePost(post.id);card.appendChild(deleteButton);
+}
+const commentsTitle=document.createElement("h4");commentsTitle.textContent="Comments ("+postComments.length+")";card.appendChild(commentsTitle);
+postComments.forEach(comment=>{
+const commentBox=document.createElement("div");commentBox.className="comment";
+const commentText=document.createElement("p");commentText.textContent=comment.content;commentBox.appendChild(commentText);
+if(currentUser&&comment.user_id===currentUser.id){
+const deleteCommentButton=document.createElement("button");deleteCommentButton.className="danger";deleteCommentButton.textContent="Delete Comment";deleteCommentButton.onclick=()=>deleteComment(comment.id);commentBox.appendChild(deleteCommentButton);
+}
+card.appendChild(commentBox);
+});
+const commentInput=document.createElement("input");commentInput.placeholder="Write a comment...";commentInput.id="comment-"+post.id;
+const commentButton=document.createElement("button");commentButton.textContent="Send Comment";commentButton.onclick=()=>sendComment(post.id,commentInput.id);
+card.append(commentInput,commentButton);
+container.appendChild(card);
+});
+}
+function defaultAvatar(){
+return "data:image/svg+xml,"+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="50" fill="#263b57"/><circle cx="50" cy="37" r="18" fill="#9aabc2"/><path d="M15 95c2-23 16-35 35-35s33 12 35 35" fill="#9aabc2"/></svg>');
+}
+
+/* MESSENGER */
+function initializeMessenger(){
+const main=document.getElementById("messengerMain");
+const status=document.getElementById("messengerStatus");
+if(!currentUser||!dannySupabase){
+main.classList.add("hidden");
+status.textContent="Please login to use Messenger.";
+return;
+}
+main.classList.remove("hidden");
+status.textContent="Messenger connected.";
+loadConversations();
+subscribeMessenger();
+}
+async function searchMessengerUsers(){
+clearTimeout(messengerSearchTimer);
+const query=document.getElementById("userSearchInput").value.trim();
+const results=document.getElementById("userSearchResults");
+if(!currentUser)return results.textContent="Please login first.";
+if(query.length<2)return results.textContent="Enter at least 2 letters to search.";
+results.textContent="Searching...";
+const {data,error}=await dannySupabase.from("public_profiles").select("user_id,display_name,avatar_url").ilike("display_name","%"+query+"%").neq("user_id",currentUser.id).limit(20);
+if(error){results.textContent="Search failed: "+error.message;return}
+results.innerHTML="";
+if(!data||!data.length){results.textContent="No users found.";return}
+data.forEach(profile=>{
+const row=document.createElement("div");row.className="conversation-row";
+const img=document.createElement("img");img.className="avatar-small";img.src=profile.avatar_url||defaultAvatar();
+const name=document.createElement("strong");name.className="person-name";name.textContent=profile.display_name||"DANNY NEXUS USER";
+const button=document.createElement("button");button.textContent="Message";button.onclick=()=>openConversation(profile.user_id);
+row.append(img,name,button);results.appendChild(row);
+});
+}
+async function openConversation(userId){
+if(!currentUser)return alert("Please login first.");
+if(userId===currentUser.id)return;
+const {data:profile,error}=await dannySupabase.from("public_profiles").select("user_id,display_name,avatar_url").eq("user_id",userId).maybeSingle();
+if(error||!profile)return alert("Could not find this user's public profile.");
+activeChatUser=userId;activeChatProfile=profile;
+const header=document.getElementById("activeChatHeader");header.innerHTML="";
+const img=document.createElement("img");img.className="avatar-small";img.src=profile.avatar_url||defaultAvatar();
+const name=document.createElement("strong");name.textContent=profile.display_name||"DANNY NEXUS USER";
+header.append(img,name);
+await loadPrivateMessages();
+}
+async function loadPrivateMessages(){
+if(!currentUser||!activeChatUser)return;
+const box=document.getElementById("privateMessages");
+box.textContent="Loading messages...";
+const filter="and(sender_id.eq."+currentUser.id+",receiver_id.eq."+activeChatUser+"),and(sender_id.eq."+activeChatUser+",receiver_id.eq."+currentUser.id+")";
+const {data,error}=await dannySupabase.from("messages").select("*").or(filter).order("created_at",{ascending:true}).limit(200);
+if(error){box.textContent="Could not load messages: "+error.message;return}
+box.innerHTML="";
+if(!data||!data.length){box.textContent="No messages yet. Say hello!";return}
+data.forEach(message=>{
+const div=document.createElement("div");div.className="message "+(message.sender_id===currentUser.id?"user-message":"ai-message");
+const content=document.createElement("div");content.textContent=message.content;
+const date=document.createElement("div");date.className="small";date.textContent=new Date(message.created_at).toLocaleString();
+div.append(content,date);box.appendChild(div);
+});
+box.scrollTop=box.scrollHeight;
+}
+async function sendPrivateMessage(){
+if(!currentUser)return alert("Please login first.");
+if(!activeChatUser)return alert("Choose a person to message first.");
+const input=document.getElementById("privateMessageInput");
+const content=input.value.trim();
+if(!content)return;
+const button=document.getElementById("sendPrivateMessageButton");
+button.disabled=true;button.textContent="Sending...";
+try{
+const {error}=await dannySupabase.from("messages").insert({sender_id:currentUser.id,receiver_id:activeChatUser,content});
+if(error)throw error;
+input.value="";
+await loadPrivateMessages();
+await loadConversations();
+}catch(error){alert("Message could not be sent: "+error.message)}
+finally{button.disabled=false;button.textContent="Send Message"}
+}
+async function loadConversations(){
+if(!currentUser||!dannySupabase)return;
+const list=document.getElementById("conversationList");
+list.textContent="Loading conversations...";
+const {data,error}=await dannySupabase.from("messages").select("sender_id,receiver_id,content,created_at").or("sender_id.eq."+currentUser.id+",receiver_id.eq."+currentUser.id).order("created_at",{ascending:false}).limit(200);
+if(error){list.textContent="Could not load conversations: "+error.message;return}
+const users=[],seen=new Set();
+(data||[]).forEach(message=>{
+const other=message.sender_id===currentUser.id?message.receiver_id:message.sender_id;
+if(other&&!seen.has(other)){seen.add(other);users.push(other)}
+});
+if(!users.length){list.textContent="No conversations yet. Search for someone to start.";return}
+const {data:profiles,error:profileError}=await dannySupabase.from("public_profiles").select("user_id,display_name,avatar_url").in("user_id",users);
+if(profileError){list.textContent="Could not load user profiles: "+profileError.message;return}
+list.innerHTML="";
+users.forEach(userId=>{
+const profile=(profiles||[]).find(p=>p.user_id===userId);
+const row=document.createElement("div");row.className="conversation-row";
+const img=document.createElement("img");img.className="avatar-small";img.src=profile?.avatar_url||defaultAvatar();
+const name=document.createElement("strong");name.className="person-name";name.textContent=profile?.display_name||"DANNY NEXUS USER";
+const button=document.createElement("button");button.textContent="Open Chat";button.onclick=()=>openConversation(userId);
+row.append(img,name,button);list.appendChild(row);
+});
+}
+function subscribeMessenger(){
+if(!dannySupabase||!currentUser)return;
+if(messengerSubscription){dannySupabase.removeChannel(messengerSubscription);messengerSubscription=null}
+messengerSubscription=dannySupabase.channel("danny-messages-"+currentUser.id)
+.on("postgres_changes",{event:"INSERT",schema:"public",table:"messages"},async payload=>{
+const message=payload.new;
+if(message.sender_id===currentUser.id||message.receiver_id===currentUser.id){
+await loadConversations();
+if(activeChatUser&&(message.sender_id===activeChatUser||message.receiver_id===activeChatUser))await loadPrivateMessages();
+}
+}).subscribe();
+}
+document.getElementById("privateMessageInput").addEventListener("keydown",function(event){
+if(event.key==="Enter"&&!event.shiftKey){event.preventDefault();sendPrivateMessage()}
+});
+document.getElementById("userSearchInput").addEventListener("input",function(){
+clearTimeout(messengerSearchTimer);
+messengerSearchTimer=setTimeout(searchMessengerUsers,450);
+});
+
+/* STORIES */
+function changeStoryType(){
+const type=document.getElementById("storyType").value;
+const fileArea=document.getElementById("storyFileArea");
+const file=document.getElementById("storyFile");
+const imagePreview=document.getElementById("storyImagePreview");
+const videoPreview=document.getElementById("storyVideoPreview");
+file.value="";
+imagePreview.classList.add("hidden");imagePreview.removeAttribute("src");
+videoPreview.classList.add("hidden");videoPreview.removeAttribute("src");
+if(storyPreviewURL){URL.revokeObjectURL(storyPreviewURL);storyPreviewURL=null}
+fileArea.classList.toggle("hidden",type==="text");
+file.accept=type==="video"?"video/mp4,video/webm":"image/jpeg,image/png,image/webp";
+document.getElementById("storyCaption").placeholder=type==="text"?"Write your text Story here...":"Write a caption for your Story...";
+}
+function previewStoryMedia(event){
+const file=event.target.files&&event.target.files[0];
+if(!file)return;
+const type=document.getElementById("storyType").value;
+if(type==="image"&&!["image/jpeg","image/png","image/webp"].includes(file.type)){
+alert("Choose a JPG, PNG or WEBP image.");event.target.value="";return;
+}
+if(type==="video"&&!["video/mp4","video/webm"].includes(file.type)){
+alert("Choose an MP4 or WEBM video.");event.target.value="";return;
+}
+if(file.size>MAX_STORY_MEDIA_SIZE){alert("The Story file must be 50 MB or smaller.");event.target.value="";return}
+if(storyPreviewURL)URL.revokeObjectURL(storyPreviewURL);
+storyPreviewURL=URL.createObjectURL(file);
+if(type==="image"){
+const image=document.getElementById("storyImagePreview");
+image.src=storyPreviewURL;image.classList.remove("hidden");
+document.getElementById("storyVideoPreview").classList.add("hidden");
+}else{
+const video=document.getElementById("storyVideoPreview");
+video.src=storyPreviewURL;video.classList.remove("hidden");
+document.getElementById("storyImagePreview").classList.add("hidden");
+}
+}
+async function publishStory(){
+if(!dannySupabase||!currentUser)return alert("Please login before publishing a Story.");
+const type=document.getElementById("storyType").value;
+const caption=document.getElementById("storyCaption").value.trim();
+const fileInput=document.getElementById("storyFile");
+const file=fileInput.files&&fileInput.files[0];
+if(type==="text"&&!caption)return alert("Write your text Story first.");
+if((type==="image"||type==="video")&&!file)return alert("Choose a photo or video first.");
+if(file&&file.size>MAX_STORY_MEDIA_SIZE)return alert("The Story file must be 50 MB or smaller.");
+const button=document.getElementById("publishStoryButton");
+button.disabled=true;button.textContent="Publishing...";
+setText("storyPublishStatus","Publishing your Story. Please wait...");
+let uploadedPath=null;
+try{
+let mediaURL=null;
+if(file){
+const extension=file.name.split(".").pop().toLowerCase().replace(/[^a-z0-9]/g,"");
+uploadedPath=currentUser.id+"/"+Date.now()+"."+extension;
+const {data:uploadData,error:uploadError}=await dannySupabase.storage.from(STORIES_BUCKET).upload(uploadedPath,file,{cacheControl:"3600",upsert:false,contentType:file.type});
+if(uploadError)throw uploadError;
+const {data:publicData}=dannySupabase.storage.from(STORIES_BUCKET).getPublicUrl(uploadData.path);
+mediaURL=publicData.publicUrl;
+}
+const {error}=await dannySupabase.from("user_stories").insert({
+user_id:currentUser.id,media_url:mediaURL,media_type:type,caption:caption,
+expires_at:new Date(Date.now()+24*60*60*1000).toISOString()
+});
+if(error)throw error;
+document.getElementById("storyCaption").value="";
+fileInput.value="";
+const image=document.getElementById("storyImagePreview");image.classList.add("hidden");image.removeAttribute("src");
+const video=document.getElementById("storyVideoPreview");video.classList.add("hidden");video.removeAttribute("src");
+if(storyPreviewURL){URL.revokeObjectURL(storyPreviewURL);storyPreviewURL=null}
+setText("storyPublishStatus","Your Story has been published!");
+await loadStories();
+}catch(error){
+console.error("Story publish error:",error);
+if(uploadedPath)await dannySupabase.storage.from(STORIES_BUCKET).remove([uploadedPath]);
+setText("storyPublishStatus","Could not publish Story: "+error.message);
+alert("Story error: "+error.message);
+}finally{button.disabled=false;button.textContent="Publish Story"}
+}
+async function loadStories(){
+const container=document.getElementById("storiesContainer");
+if(!container||!dannySupabase)return;
+container.textContent="Loading Stories...";
+const {data:stories,error}=await dannySupabase.from("user_stories").select("*").gt("expires_at",new Date().toISOString()).order("created_at",{ascending:false}).limit(100);
+if(error){container.textContent="Could not load Stories: "+error.message;return}
+storyCache=stories||[];
+if(!storyCache.length){container.textContent="No active Stories yet. Be the first to share one!";return}
+const userIds=[...new Set(storyCache.map(s=>s.user_id).filter(Boolean))];
+const storyIds=storyCache.map(s=>s.id);
+const {data:profiles,error:profileError}=await dannySupabase.from("public_profiles").select("user_id,display_name,avatar_url").in("user_id",userIds);
+if(profileError){container.textContent="Could not load Story profiles: "+profileError.message;return}
+const profileMap={};
+(profiles||[]).forEach(p=>profileMap[p.user_id]=p);
+let viewMap={};
+viewedStoryIds=new Set();
+const {data:views,error:viewError}=await dannySupabase.from("story_views").select("story_id,viewer_id").in("story_id",storyIds);
+if(!viewError){
+(views||[]).forEach(v=>{
+if(currentUser&&v.viewer_id===currentUser.id)viewedStoryIds.add(String(v.story_id));
+if(!viewMap[v.story_id])viewMap[v.story_id]=new Set();
+viewMap[v.story_id].add(v.viewer_id);
+});
+}
+container.innerHTML="";
+storyCache.forEach(story=>{
+const card=document.createElement("article");card.className="story-card";
+const author=document.createElement("div");author.className="story-author";
+const profile=profileMap[story.user_id];
+const avatar=document.createElement("img");avatar.className="avatar-small";avatar.src=profile?.avatar_url||defaultAvatar();avatar.alt="Story author";
+const name=document.createElement("strong");name.textContent=profile?.display_name||"DANNY NEXUS USER";
+author.append(avatar,name);card.appendChild(author);
+const date=document.createElement("div");date.className="story-meta";
+date.textContent="Posted: "+(story.created_at?new Date(story.created_at).toLocaleString():"")+" • Expires: "+(story.expires_at?new Date(story.expires_at).toLocaleString():"");
+card.appendChild(date);
+if(story.media_type==="image"&&story.media_url){
+const image=document.createElement("img");image.className="story-media";image.src=story.media_url;image.alt="Story photo";image.loading="lazy";card.appendChild(image);
+}else if(story.media_type==="video"&&story.media_url){
+const video=document.createElement("video");video.className="story-media";video.src=story.media_url;video.controls=true;video.playsInline=true;card.appendChild(video);
+}else if(story.media_type==="text"){
+const text=document.createElement("div");text.className="story-text";text.textContent=story.caption||"";card.appendChild(text);
+}
+if(story.caption&&story.media_type!=="text"){
+const caption=document.createElement("p");caption.className="story-caption";caption.textContent=story.caption;card.appendChild(caption);
+}
+const actions=document.createElement("div");actions.className="story-actions";
+if(currentUser&&story.user_id!==currentUser.id){
+const viewed=viewedStoryIds.has(String(story.id));
+const viewButton=document.createElement("button");viewButton.className=viewed?"secondary":"";
+viewButton.textContent=viewed?"✓ Viewed":"Mark as Viewed";viewButton.disabled=viewed;viewButton.onclick=()=>recordStoryView(story.id);actions.appendChild(viewButton);
+}
+if(currentUser&&story.user_id===currentUser.id){
+const count=(viewMap[story.id]&&viewMap[story.id].size)||0;
+const viewsLabel=document.createElement("span");viewsLabel.className="story-meta";viewsLabel.textContent="👁 Views: "+count;actions.appendChild(viewsLabel);
+const deleteButton=document.createElement("button");deleteButton.className="danger";deleteButton.textContent="Delete Story";deleteButton.onclick=()=>deleteStory(story.id);actions.appendChild(deleteButton);
+}
+card.appendChild(actions);container.appendChild(card);
+});
+}
+async function recordStoryView(storyId){
+if(!currentUser)return alert("Please login to mark a Story as viewed.");
+const story=storyCache.find(s=>String(s.id)===String(storyId));
+if(!story||story.user_id===currentUser.id||viewedStoryIds.has(String(storyId)))return;
+const {error}=await dannySupabase.from("story_views").insert({story_id:storyId,viewer_id:currentUser.id});
+if(error&&error.code!=="23505"){alert("Could not record Story view: "+error.message);return}
+viewedStoryIds.add(String(storyId));
+await loadStories();
+}
+async function deleteStory(storyId){
+if(!currentUser)return alert("Please login first.");
+const story=storyCache.find(s=>String(s.id)===String(storyId));
+if(!story||story.user_id!==currentUser.id)return alert("You can only delete your own Stories.");
+if(!confirm("Delete this Story?"))return;
+const {data,error}=await dannySupabase.from("user_stories").delete().eq("id",storyId).eq("user_id",currentUser.id).select("id");
+if(error)return alert("Could not delete Story: "+error.message);
+if(!data||!data.length)return alert("Story was not deleted. Check your permissions.");
+if(story.media_url){
+try{
+const marker="/storage/v1/object/public/"+STORIES_BUCKET+"/";
+const index=story.media_url.indexOf(marker);
+if(index>=0){
+const path=decodeURIComponent(story.media_url.substring(index+marker.length).split("?")[0]);
+if(path.startsWith(currentUser.id+"/"))await dannySupabase.storage.from(STORIES_BUCKET).remove([path]);
+}
+}catch(e){console.warn("Could not remove Story media:",e)}
+}
+await loadStories();
+}
+
+/* GROUPS */
+function groupElement(tag,className,text){
+const el=document.createElement(tag);
+if(className)el.className=className;
+if(text!==undefined)el.textContent=text;
+return el;
+}
+async function loadGroups(){
+const list=document.getElementById("groupsList");
+if(!list||!dannySupabase)return;
+list.textContent="Loading groups...";
+if(!currentUser){
+list.textContent="Please login to discover and join groups.";
+setText("groupStatus","Login to create or join groups.");
+document.getElementById("groupDetails").classList.add("hidden");
+return;
+}
+const {data,error}=await dannySupabase.from("danny_groups").select("*").order("created_at",{ascending:false}).limit(200);
+if(error){
+list.textContent="Could not load groups: "+error.message;
+setText("groupStatus","Groups loading failed. Please check the database connection.");
+return;
+}
+groupCache=data||[];
+await renderGroups();
+setText("groupStatus",groupCache.length+" group(s) available.");
+}
+async function renderGroups(){
+const list=document.getElementById("groupsList");
+if(!list)return;
+list.innerHTML="";
+if(!currentUser){list.textContent="Login to view groups.";return}
+if(!groupCache.length){list.textContent="No groups have been created yet. Create the first group!";return}
+const {data:memberships,error}=await dannySupabase.from("danny_group_members").select("group_id,role").eq("user_id",currentUser.id);
+if(error){list.textContent="Could not check your group memberships: "+error.message;return}
+const joined=new Map((memberships||[]).map(m=>[String(m.group_id),m.role]));
+const search=(document.getElementById("groupSearch").value||"").trim().toLowerCase();
+const filtered=groupCache.filter(g=>(g.name||"").toLowerCase().includes(search)||(g.description||"").toLowerCase().includes(search));
+if(!filtered.length){list.textContent="No groups match your search.";return}
+filtered.forEach(group=>{
+const isMember=joined.has(String(group.id));
+const isOwner=group.owner_id===currentUser.id;
+const card=groupElement("div","group-card");
+card.appendChild(groupElement("h3","",group.name||"Unnamed Group"));
+card.appendChild(groupElement("p","muted",group.description||"No description provided."));
+card.appendChild(groupElement("p","small",isOwner?"Group owner":isMember?"You are a member":"Not joined"));
+const actions=groupElement("div","group-toolbar");
+if(isMember){
+const open=groupElement("button","secondary","Open Group");
+open.onclick=()=>openGroup(group.id);actions.appendChild(open);
+}else{
+const join=groupElement("button","","Join Group");
+join.onclick=()=>joinGroup(group.id);actions.appendChild(join);
+}
+if(isOwner){
+const deleteButton=groupElement("button","danger","Delete Group");
+deleteButton.onclick=()=>deleteGroupById(group.id);actions.appendChild(deleteButton);
+}
+card.appendChild(actions);list.appendChild(card);
+});
+}
+function filterGroups(){renderGroups()}
+async function createGroup(){
+if(!currentUser||!dannySupabase)return alert("Please login before creating a group.");
+const name=document.getElementById("groupName").value.trim();
+const description=document.getElementById("groupDescription").value.trim();
+if(!name)return alert("Enter a group name.");
+if(name.length>80)return alert("Group name must be 80 characters or less.");
+const button=document.getElementById("createGroupButton");
+button.disabled=true;button.textContent="Creating...";
+setText("groupStatus","Creating your group...");
+let createdGroup=null;
+try{
+const {data,error}=await dannySupabase.from("danny_groups").insert({name:name,description:description,owner_id:currentUser.id}).select("*").single();
+if(error)throw error;
+createdGroup=data;
+const {error:memberError}=await dannySupabase.from("danny_group_members").insert({group_id:createdGroup.id,user_id:currentUser.id,role:"owner"});
+if(memberError){
+await dannySupabase.from("danny_groups").delete().eq("id",createdGroup.id).eq("owner_id",currentUser.id);
+throw memberError;
+}
+document.getElementById("groupName").value="";
+document.getElementById("groupDescription").value="";
+setText("groupStatus","Your group has been created successfully!");
+await loadGroups();
+await openGroup(createdGroup.id);
+}catch(error){
+console.error("Create group error:",error);
+setText("groupStatus","Could not create group: "+error.message);
+alert("Group creation failed: "+error.message);
+}finally{button.disabled=false;button.textContent="Create Group"}
+}
+async function joinGroup(groupId){
+if(!currentUser)return alert("Please login first.");
+const group=groupCache.find(g=>String(g.id)===String(groupId));
+if(!group)return alert("This group could not be found.");
+const {error}=await dannySupabase.from("danny_group_members").insert({group_id:groupId,user_id:currentUser.id,role:"member"});
+if(error){
+if(error.code==="23505")return openGroup(groupId);
+alert("Could not join this group: "+error.message);return;
+}
+setText("groupStatus","You joined "+group.name+".");
+await loadGroups();await openGroup(groupId);
+}
+async function openGroup(groupId){
+if(!currentUser)return alert("Please login first.");
+const group=groupCache.find(g=>String(g.id)===String(groupId));
+if(!group)return alert("Group not found. Refresh the group list.");
+const {data:membership,error}=await dannySupabase.from("danny_group_members").select("role").eq("group_id",groupId).eq("user_id",currentUser.id).maybeSingle();
+if(error)return alert("Could not verify group membership: "+error.message);
+if(!membership)return alert("Join this group before opening its members and chat.");
+activeGroup=group;
+document.getElementById("groupDetails").classList.remove("hidden");
+setText("groupDetailsTitle",group.name||"Group");
+setText("groupDetailsDescription",group.description||"No description provided.");
+document.getElementById("leaveGroupButton").classList.toggle("hidden",membership.role==="owner");
+document.getElementById("deleteGroupButton").classList.toggle("hidden",membership.role!=="owner");
+await loadGroupMembers();await loadGroupMessages();
+document.getElementById("groupDetails").scrollIntoView({behavior:"smooth",block:"start"});
+}
+async function loadGroupMembers(){
+if(!activeGroup||!currentUser)return;
+const box=document.getElementById("groupMembersList");
+box.textContent="Loading members...";
+const {data:members,error}=await dannySupabase.from("danny_group_members").select("user_id,role,joined_at").eq("group_id",activeGroup.id).order("joined_at",{ascending:true});
+if(error){box.textContent="Could not load members: "+error.message;return}
+const ids=[...new Set((members||[]).map(m=>m.user_id).filter(Boolean))];
+let profiles=[];
+if(ids.length){
+const result=await dannySupabase.from("public_profiles").select("user_id,display_name,avatar_url").in("user_id",ids);
+if(result.error){box.textContent="Could not load member profiles: "+result.error.message;return}
+profiles=result.data||[];
+}
+groupProfilesCache={};
+profiles.forEach(p=>groupProfilesCache[p.user_id]=p);
+box.innerHTML="";
+setText("groupMembersCount",(members||[]).length+" member(s)");
+if(!members||!members.length){box.textContent="No members yet.";return}
+members.forEach(member=>{
+const profile=groupProfilesCache[member.user_id]||{};
+const row=groupElement("div","group-member-row");
+const img=groupElement("img","avatar-small");img.src=profile.avatar_url||defaultAvatar();img.alt="Member avatar";
+const info=groupElement("div","");
+const name=groupElement("strong","",profile.display_name||"DANNY NEXUS USER");
+const role=groupElement("div","small",member.role==="owner"?"Group owner":member.role==="admin"?"Admin":"Member");
+info.append(name,role);row.append(img,info);box.appendChild(row);
+});
+}
+async function loadGroupMessages(){
+if(!activeGroup||!currentUser)return;
+const box=document.getElementById("groupMessages");
+box.textContent="Loading group chat...";
+const {data,error}=await dannySupabase.from("danny_group_messages").select("*").eq("group_id",activeGroup.id).order("created_at",{ascending:true}).limit(300);
+if(error){box.textContent="Could not load group messages: "+error.message;return}
+box.innerHTML="";
+if(!data||!data.length){box.textContent="No messages yet. Start the conversation!";return}
+const senderIds=[...new Set(data.map(m=>m.sender_id).filter(Boolean))];
+let profiles=[];
+if(senderIds.length){
+const result=await dannySupabase.from("public_profiles").select("user_id,display_name").in("user_id",senderIds);
+if(!result.error)profiles=result.data||[];
+}
+const names={};
+profiles.forEach(p=>names[p.user_id]=p.display_name||"DANNY NEXUS USER");
+data.forEach(message=>{
+const mine=message.sender_id===currentUser.id;
+const div=groupElement("div","group-message"+(mine?" mine":""));
+const sender=groupElement("strong","",mine?"You":(names[message.sender_id]||"Group member"));
+const content=groupElement("div","",message.content||"");
+const date=groupElement("small","",message.created_at?new Date(message.created_at).toLocaleString():"");
+div.append(sender,content,date);box.appendChild(div);
+});
+box.scrollTop=box.scrollHeight;
+}
+async function sendGroupMessage(){
+if(!currentUser||!activeGroup)return alert("Open a group first.");
+const input=document.getElementById("groupMessageInput");
+const content=input.value.trim();
+if(!content)return;
+const button=document.getElementById("sendGroupMessageButton");
+button.disabled=true;button.textContent="Sending...";
+try{
+const {error}=await dannySupabase.from("danny_group_messages").insert({group_id:activeGroup.id,sender_id:currentUser.id,content:content});
+if(error)throw error;
+input.value="";await loadGroupMessages();
+}catch(error){alert("Could not send group message: "+error.message)}
+finally{button.disabled=false;button.textContent="Send Message"}
+}
+async function leaveGroup(){
+if(!activeGroup||!currentUser)return;
+const group=activeGroup;
+if(group.owner_id===currentUser.id)return alert("The group owner cannot leave the group. Delete the group if you no longer need it.");
+if(!confirm("Are you sure you want to leave this group?"))return;
+const {error}=await dannySupabase.from("danny_group_members").delete().eq("group_id",group.id).eq("user_id",currentUser.id);
+if(error)return alert("Could not leave group: "+error.message);
+activeGroup=null;
+document.getElementById("groupDetails").classList.add("hidden");
+setText("groupStatus","You left the group.");
+await loadGroups();
+}
+async function deleteGroup(){if(!activeGroup)return;await deleteGroupById(activeGroup.id)}
+async function deleteGroupById(groupId){
+if(!currentUser)return alert("Please login first.");
+const group=groupCache.find(g=>String(g.id)===String(groupId));
+if(!group||group.owner_id!==currentUser.id)return alert("Only the group owner can delete this group.");
+if(!confirm("Delete this group permanently, including its members and chat?"))return;
+setText("groupStatus","Deleting group...");
+const {data,error}=await dannySupabase.from("danny_groups").delete().eq("id",groupId).eq("owner_id",currentUser.id).select("id");
+if(error){setText("groupStatus","Could not delete group: "+error.message);alert("Group deletion failed: "+error.message);return}
+if(!data||!data.length){setText("groupStatus","The group was not deleted. Check your permissions.");return}
+if(activeGroup&&String(activeGroup.id)===String(groupId)){
+activeGroup=null;document.getElementById("groupDetails").classList.add("hidden");
+}
+setText("groupStatus","Group deleted successfully.");
+await loadGroups();
+}
+document.getElementById("groupMessageInput").addEventListener("keydown",function(event){
+if(event.key==="Enter"&&!event.shiftKey){event.preventDefault();sendGroupMessage()}
+});
+
+/* CODING STUDIO FUNCTIONS */
+function changeCodingLanguage(){
+const language=document.getElementById("codingLanguage").value;
+const editor=document.getElementById("codingEditor");
+if(language==="html"){
+editor.placeholder="Write HTML code here...";
+}else if(language==="css"){
+editor.placeholder="Write CSS code here...";
+}else{
+editor.placeholder="Write JavaScript code here...";
+}
+setText("codingStatus","Selected language: "+language.toUpperCase());
+}
+function runCodingPreview(){
+const language=document.getElementById("codingLanguage").value;
+const code=document.getElementById("codingEditor").value;
+const frame=document.getElementById("codingPreview");
+if(!code.trim())return alert("Write some code first.");
+let html="";
+if(language==="html"){
+html=code;
+}else if(language==="css"){
+html="<!DOCTYPE html><html><head><style>"+code+"</style></head><body><h2>CSS Preview</h2><p>Your CSS styles are running.</p></body></html>";
+}else{
+html="<!DOCTYPE html><html><head></head><body><h2>JavaScript Preview</h2><pre id='output'></pre><script>const oldLog=console.log;console.log=(...args)=>{document.getElementById('output').textContent+=args.join(' ')+'\\n';oldLog(...args)};try{"+code+"}catch(error){document.getElementById('output').textContent+='Error: '+error.message}<\\/script></body></html>";
+}
+frame.srcdoc=html;
+setText("codingStatus","Code executed in the preview. Your app page is protected from the preview.");
+}
+function clearCodingEditor(){
+if(!confirm("Clear the code editor?"))return;
+document.getElementById("codingEditor").value="";
+document.getElementById("codingPreview").srcdoc="";
+setText("codingStatus","Editor cleared.");
+}
+function saveCodingProject(){
+const project={
+language:document.getElementById("codingLanguage").value,
+code:document.getElementById("codingEditor").value,
+savedAt:new Date().toISOString()
+};
+try{
+localStorage.setItem(codingSavedKey,JSON.stringify(project));
+setText("codingStatus","Project saved on this device.");
+alert("Your coding project has been saved on this phone.");
+}catch(error){
+setText("codingStatus","Could not save project: "+error.message);
+}
+}
+function loadCodingProject(){
+try{
+const saved=localStorage.getItem(codingSavedKey);
+if(!saved)return alert("No saved coding project was found on this device.");
+const project=JSON.parse(saved);
+document.getElementById("codingLanguage").value=project.language||"html";
+document.getElementById("codingEditor").value=project.code||"";
+changeCodingLanguage();
+setText("codingStatus","Saved project loaded.");
+}catch(error){
+alert("Could not load project: "+error.message);
+}
+}
+document.getElementById("codingEditor").addEventListener("keydown",function(event){
+if(event.key==="Tab"){
+event.preventDefault();
+const start=this.selectionStart,end=this.selectionEnd;
+this.value=this.value.substring(0,start)+"  "+this.value.substring(end);
+this.selectionStart=this.selectionEnd=start+2;
+}
+});
+
+/* TRANSLATOR */
 async function translateText(){
-  const text = document.getElementById("translatorText").value.trim();
-  const language = document.getElementById("translatorLanguage").value.trim();
-
-  if(!text || !language){
-    alert("Enter text and target language.");
-    return;
-  }
-
-  const result = document.getElementById("translatorResult");
-  result.textContent = "Translating...";
-
-  try{
-    const answer = await callDannyAI(
-      "Translate this text into " + language + ". Give only the translation:\n" + text
-    );
-    result.textContent = answer;
-  }catch(error){
-    result.textContent = "Translation failed: " + error.message;
-  }
+const input=document.getElementById("translateInput");
+const source=document.getElementById("translateSource").value;
+const target=document.getElementById("translateTarget").value;
+const result=document.getElementById("translateResult");
+const status=document.getElementById("translateStatus");
+const button=document.getElementById("translateButton");
+const textValue=input.value.trim();
+if(!textValue){status.textContent="Please enter text to translate.";input.focus();return;}
+if(source===target){status.textContent="Choose two different languages.";return;}
+button.disabled=true;button.textContent="Translating...";
+result.value="";status.textContent="DANNY NEXUS AI is translating...";
+const sourceInstruction=source==="Auto-detect"?"Detect the source language automatically":"The source language is "+source;
+const prompt="You are a professional multilingual translator. "+sourceInstruction+". Translate the text into "+target+". Preserve the original meaning, tone, names, numbers and paragraph formatting. Do not summarize, explain, add quotation marks, or include notes. Return only the translated text.\n\nTEXT TO TRANSLATE:\n"+textValue;
+try{
+const translated=await callDannyAI(prompt);
+if(!translated||!String(translated).trim())throw new Error("The AI returned an empty translation.");
+result.value=String(translated).trim();
+status.textContent="Translation completed: "+source+" → "+target+".";
+}catch(error){
+status.textContent="Translation failed: "+(error&&error.message?error.message:"Please try again.");
+}
+finally{button.disabled=false;button.textContent="🌐 Translate";}
+}
+function clearTranslator(){
+document.getElementById("translateInput").value="";
+document.getElementById("translateResult").value="";
+document.getElementById("translateStatus").textContent="Ready to translate.";
+document.getElementById("translateInput").focus();
+}
+async function copyTranslation(){
+const result=document.getElementById("translateResult");
+const value=result.value.trim();
+if(!value){document.getElementById("translateStatus").textContent="There is no translation to copy yet.";return;}
+try{
+if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(value);}
+else{result.focus();result.select();if(!document.execCommand("copy"))throw new Error("Copy not supported");}
+document.getElementById("translateStatus").textContent="Translation copied.";
+}catch(error){document.getElementById("translateStatus").textContent="Copy failed. Select the translation and copy it manually.";}
 }
 
-/* PHOTO PREVIEW */
-let selectedPhotoURL = "";
-
-document.getElementById("photoInput").addEventListener("change",function(){
-  const file = this.files && this.files[0];
-  if(!file) return;
-
-  if(!file.type.startsWith("image/")){
-    alert("Please select an image.");
-    return;
-  }
-
-  if(selectedPhotoURL){
-    URL.revokeObjectURL(selectedPhotoURL);
-  }
-
-  selectedPhotoURL = URL.createObjectURL(file);
-  const preview = document.getElementById("photoPreview");
-  preview.src = selectedPhotoURL;
-  preview.hidden = false;
+/* AI PHOTO STUDIO */
+function previewPhoto(event){
+const file=event.target.files&&event.target.files[0];
+if(!file)return;
+if(!["image/jpeg","image/png","image/webp"].includes(file.type)){alert("Please choose a JPG, PNG or WEBP photo.");event.target.value="";return}
+if(currentPhotoURL)URL.revokeObjectURL(currentPhotoURL);
+currentPhotoURL=URL.createObjectURL(file);
+const img=document.getElementById("photoPreview");
+img.src=currentPhotoURL;img.classList.remove("hidden");
+const download=document.getElementById("photoDownload");download.classList.add("hidden");
+setText("photoResult","Photo selected. Write your editing instructions, then press Edit Photo with AI.");
+}
+function fileToBase64(file){
+return new Promise((resolve,reject)=>{
+const reader=new FileReader();
+reader.onload=()=>{
+const dataURL=reader.result;
+if(typeof dataURL!=="string")return reject(new Error("Could not read the photo."));
+const comma=dataURL.indexOf(",");
+if(comma<0)return reject(new Error("Invalid photo data."));
+resolve(dataURL.substring(comma+1));
+};
+reader.onerror=()=>reject(new Error("Could not read the selected photo."));
+reader.readAsDataURL(file);
 });
-
-function askPhotoAI(){
-  const prompt = document.getElementById("photoPrompt").value.trim();
-  if(!selectedPhotoURL){
-    alert("Select a photo first.");
-    return;
-  }
-  if(!prompt){
-    alert("Describe the photo edit you want.");
-    return;
-  }
-
-  showPanel("ai");
-  document.getElementById("chatInput").value =
-    "I want to edit a photo. Please guide me: " + prompt +
-    ". I want my original face and identity preserved.";
 }
-
-function downloadPhoto(){
-  if(!selectedPhotoURL){
-    alert("Select a photo first.");
-    return;
-  }
-
-  const link = document.createElement("a");
-  link.href = selectedPhotoURL;
-  link.download = "danny-nexus-photo";
-  document.body.appendChild(link);
-  link.click();
-  link.remove();
-}
-
-/* VIDEO PREVIEW */
-let selectedVideoURL = "";
-
-document.getElementById("videoInput").addEventListener("change",function(){
-  const file = this.files && this.files[0];
-  if(!file) return;
-
-  if(!file.type.startsWith("video/")){
-    alert("Please select a video.");
-    return;
-  }
-
-  if(selectedVideoURL){
-    URL.revokeObjectURL(selectedVideoURL);
-  }
-
-  selectedVideoURL = URL.createObjectURL(file);
-  const video = document.getElementById("videoPreview");
-  video.src = selectedVideoURL;
-  video.hidden = false;
+async function askPhotoAI(){
+const fileInput=document.getElementById("photoInput");
+const file=fileInput.files&&fileInput.files[0];
+const prompt=document.getElementById("photoPrompt").value.trim();
+if(!file)return alert("Please choose a photo first.");
+if(!prompt)return alert("Describe the photo edit you want.");
+if(!["image/jpeg","image/png","image/webp"].includes(file.type))return alert("Use JPG, PNG or WEBP images.");
+const result=document.getElementById("photoResult");
+const button=document.getElementById("editPhotoButton");
+button.disabled=true;button.textContent="Editing photo...";
+result.textContent="Uploading your photo to DANNY NEXUS AI. Please wait...";
+try{
+const imageBase64=await fileToBase64(file);
+if(imageBase64.length>MAX_AI_IMAGE_BASE64_SIZE)throw new Error("This photo is too large for the AI service. Choose a smaller photo (about 3 MB or less).");
+const response=await fetch(AI_SERVER,{
+method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},
+body:JSON.stringify({action:"editImage",prompt:prompt+" Preserve the person's identity, face, facial features, skin tone and eyes as accurately as possible. Only make the requested changes.",mimeType:file.type,imageBase64:imageBase64})
 });
+const raw=await response.text();
+if(!response.ok)throw new Error("AI server HTTP "+response.status);
+let data;
+try{data=JSON.parse(raw)}catch(e){throw new Error("The AI server returned an invalid response: "+raw.substring(0,250))}
+if(data.success===false)throw new Error(data.error||data.message||"The AI could not edit this photo.");
+if(!data.imageBase64)throw new Error(data.message||"The AI server did not return an edited image. Check the Apps Script image-editing code.");
+const mimeType=data.mimeType||file.type;
+const imageURL="data:"+mimeType+";base64,"+data.imageBase64;
+const preview=document.getElementById("photoPreview");
+preview.src=imageURL;preview.classList.remove("hidden");
+const download=document.getElementById("photoDownload");
+download.href=imageURL;download.download="danny-nexus-edited-photo.png";download.classList.remove("hidden");download.textContent="⬇ Download Edited Photo";
+result.textContent=data.message||"Your edited photo is ready! You can download it below.";
+}catch(error){
+console.error("AI photo editing error:",error);
+result.textContent="Photo editing failed: "+error.message;
+}finally{button.disabled=false;button.textContent="✨ Edit Photo with AI"}
+}
 
-/* VOICE */
+/* VIDEO STUDIO */
+function previewVideo(event){
+const file=event.target.files[0];
+if(!file)return;
+if(currentVideoURL)URL.revokeObjectURL(currentVideoURL);
+currentVideoURL=URL.createObjectURL(file);
+const video=document.getElementById("videoPreview");
+video.src=currentVideoURL;video.classList.remove("hidden");
+}
+async function askVideoAI(){
+const prompt=document.getElementById("videoPrompt").value.trim();
+if(!prompt)return alert("Describe your video idea.");
+const result=document.getElementById("videoResult");
+result.textContent="Preparing ideas...";
+try{result.textContent=await callDannyAI("Help me plan this video: "+prompt)}
+catch(error){result.textContent="Could not contact AI: "+error.message}
+}
+
+/* DANNY NEXUS VOICE TECHNOLOGY */
+let dannyVoiceList=[];
+let dannyRecognition=null;
+let dannyIsListening=false;
+function loadDannyVoices(){
+ if(!("speechSynthesis" in window))return;
+ dannyVoiceList=window.speechSynthesis.getVoices()||[];
+ const select=document.getElementById("voiceChoice");if(!select)return;
+ const previous=select.value;select.innerHTML='<option value="">Device default voice</option>';
+ const language=document.getElementById("voiceLanguage")?.value||"auto";
+ const list=language==="auto"?dannyVoiceList:dannyVoiceList.filter(v=>(v.lang||"").toLowerCase().startsWith(language.toLowerCase()));
+ list.forEach((voice)=>{const option=document.createElement("option");option.value=String(dannyVoiceList.indexOf(voice));option.textContent=voice.name+" ("+voice.lang+")";select.appendChild(option)});
+ if(previous&&Array.from(select.options).some(o=>o.value===previous))select.value=previous;
+ if(language!=="auto"&&!list.length)setText("voiceStatus","No installed voice found for this language. Try Automatic or install a voice in Android settings.");
+}
+function filterDannyVoices(){loadDannyVoices()}
+if("speechSynthesis" in window){loadDannyVoices();window.speechSynthesis.onvoiceschanged=loadDannyVoices;}
 function speakText(){
-  const text = document.getElementById("voiceText").value.trim();
-  if(!text){
-    alert("Write something first.");
-    return;
-  }
-
-  if(!("speechSynthesis" in window)){
-    alert("Text-to-speech is not supported by this browser.");
-    return;
-  }
-
-  window.speechSynthesis.cancel();
-  const utterance = new SpeechSynthesisUtterance(text);
-  utterance.lang = "en-US";
-  window.speechSynthesis.speak(utterance);
+ const textValue=document.getElementById("voiceText").value.trim();
+ if(!textValue){setText("voiceStatus","Please enter text to read.");return}
+ if(!("speechSynthesis" in window)){setText("voiceStatus","Text-to-speech is not supported in this browser.");return}
+ window.speechSynthesis.cancel();
+ const utterance=new SpeechSynthesisUtterance(textValue);
+ const language=document.getElementById("voiceLanguage").value;
+ if(language!=="auto")utterance.lang=language;
+ const selected=document.getElementById("voiceChoice").value;
+ if(selected!==""&&dannyVoiceList[Number(selected)])utterance.voice=dannyVoiceList[Number(selected)];
+ utterance.rate=Number(document.getElementById("voiceRate").value)||1;
+ utterance.pitch=Number(document.getElementById("voicePitch").value)||1;
+ utterance.volume=Number(document.getElementById("voiceVolume").value);
+ utterance.onstart=()=>setText("voiceStatus","Speaking...");
+ utterance.onend=()=>setText("voiceStatus","Finished reading.");
+ utterance.onerror=(event)=>setText("voiceStatus","Speech error: "+(event.error||"Unable to speak"));
+ window.speechSynthesis.speak(utterance);
+}
+function pauseSpeaking(){if("speechSynthesis" in window&&window.speechSynthesis.speaking){window.speechSynthesis.pause();setText("voiceStatus","Speech paused.")}}
+function resumeSpeaking(){if("speechSynthesis" in window&&window.speechSynthesis.paused){window.speechSynthesis.resume();setText("voiceStatus","Resuming speech...")}}
+function stopSpeaking(){if("speechSynthesis" in window){window.speechSynthesis.cancel();setText("voiceStatus","Speech stopped.")}}
+function clearVoiceText(){document.getElementById("voiceText").value="";setText("voiceInputStatus","Text cleared.")}
+function toggleDannyRecognition(){
+ if(dannyIsListening){if(dannyRecognition)dannyRecognition.stop();return}
+ const Recognition=window.SpeechRecognition||window.webkitSpeechRecognition;
+ if(!Recognition){setText("voiceInputStatus","Speech recognition is not available in this browser. Try Chrome and check microphone permission.");return}
+ dannyRecognition=new Recognition();dannyRecognition.lang=document.getElementById("voiceInputLanguage").value;
+ dannyRecognition.continuous=true;dannyRecognition.interimResults=true;
+ dannyRecognition.onstart=()=>{dannyIsListening=true;document.getElementById("voiceMicButton").textContent="■ Stop Listening";setText("voiceInputStatus","Listening... Speak now.")};
+ dannyRecognition.onresult=(event)=>{let finalText="",interim="";for(let i=event.resultIndex;i<event.results.length;i++){const part=event.results[i][0].transcript;if(event.results[i].isFinal)finalText+=part+" ";else interim+=part}if(finalText){const box=document.getElementById("voiceText");box.value+=(box.value.trim()?" ":"")+finalText.trim()}setText("voiceInputStatus",interim?"Hearing: "+interim:"Speech converted to text.")};
+ dannyRecognition.onerror=(event)=>setText("voiceInputStatus","Microphone error: "+event.error+". Check permission and try again.");
+ dannyRecognition.onend=()=>{dannyIsListening=false;document.getElementById("voiceMicButton").textContent="🎤 Start Listening";if(document.getElementById("voiceInputStatus").textContent==="Listening... Speak now.")setText("voiceInputStatus","Listening stopped.")};
+ try{dannyRecognition.start()}catch(error){setText("voiceInputStatus","Could not start microphone: "+error.message)}
 }
 
-function stopSpeaking(){
-  if("speechSynthesis" in window){
-    window.speechSynthesis.cancel();
-  }
+/* CREATIVE STUDIO */
+let latestCreativeDraft="";
+function setCreativePrompt(value){
+ const input=document.getElementById("creativeInput");
+ if(input)input.value=value;
+}
+function chooseCreativeTool(type,prompt){
+ const select=document.getElementById("creativeType");
+ if(select){
+  const option=[...select.options].find(o=>o.value===type);
+  if(option)select.value=type;
+ }
+ setCreativePrompt(prompt);
+ document.getElementById("creativeInput").focus();
+}
+function clearCreativeStudio(){
+ const input=document.getElementById("creativeInput");
+ if(input)input.value="";
+ const type=document.getElementById("creativeType");
+ if(type)type.selectedIndex=0;
+ latestCreativeDraft="";
+ setText("creativeOutput","Your latest creative draft will appear here after the AI responds.");
+ setText("creativeStatus","Creative workspace cleared.");
+}
+async function createCreativeContent(){
+ const type=document.getElementById("creativeType").value;
+ const idea=document.getElementById("creativeInput").value.trim();
+ if(!idea)return alert("Describe your creative idea first.");
+ const button=document.getElementById("createCreativeButton");
+ button.disabled=true;button.textContent="Creating...";
+ setText("creativeStatus","DANNY NEXUS AI is preparing your creative draft...");
+ const prompt="Act as a professional creative director and specialist in "+type+". Create a polished, practical and original result for DANNY NEXUS. Follow the brief carefully. Use clear headings, concrete details and production-ready instructions. If it is a logo, poster, flyer, banner or image request, provide a detailed visual design specification including layout, colors (HEX), typography, composition and exact text. If it is music or audio, provide an original written concept/script and performance direction, not an audio file. If it is film, include scenes and dialogue where appropriate.\n\nCREATIVE BRIEF:\n"+idea;
+ try{
+  const answer=await callDannyAI(prompt);
+  latestCreativeDraft=String(answer||"");
+  setText("creativeOutput",latestCreativeDraft||"The AI returned an empty response.");
+  setText("creativeStatus","Creative draft created. You can save, copy or download the text.");
+  addChatMessage("Creative Studio — "+type+"\n\n"+latestCreativeDraft,"ai");
+ }catch(error){
+  setText("creativeStatus","Could not create the draft: "+error.message);
+  setText("creativeOutput","Please try again. Your other DANNY NEXUS services have not been changed.");
+ }finally{
+  button.disabled=false;button.textContent="✨ Create with AI";
+ }
+}
+function saveCreativeDraft(){
+ if(!latestCreativeDraft)return alert("Create a draft first.");
+ try{
+  const saved=JSON.parse(localStorage.getItem("danny_nexus_creative_drafts")||"[]");
+  saved.unshift({type:document.getElementById("creativeType").value,text:latestCreativeDraft,savedAt:new Date().toISOString()});
+  localStorage.setItem("danny_nexus_creative_drafts",JSON.stringify(saved.slice(0,30)));
+  setText("creativeStatus","Draft saved on this device.");
+ }catch(error){alert("Could not save the draft on this device: "+error.message)}
+}
+function downloadCreativeDraft(){
+ if(!latestCreativeDraft)return alert("Create a draft first.");
+ const type=(document.getElementById("creativeType").value||"creative-draft").replace(/[^a-z0-9]+/gi,"-").toLowerCase();
+ const blob=new Blob([latestCreativeDraft],{type:"text/plain;charset=utf-8"});
+ const url=URL.createObjectURL(blob);
+ const a=document.createElement("a");a.href=url;a.download="danny-nexus-"+type+".txt";
+ document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);
+}
+async function copyCreativeDraft(){
+ if(!latestCreativeDraft)return alert("Create a draft first.");
+ try{await navigator.clipboard.writeText(latestCreativeDraft);setText("creativeStatus","Draft copied to clipboard.");}
+ catch(error){alert("Clipboard access is unavailable. Use Download Draft instead.")}
 }
 
-/* LOCAL SOCIAL FEED */
-function getStored(key){
-  try{
-    const value = localStorage.getItem(key);
-    return value ? JSON.parse(value) : [];
-  }catch(error){
-    return [];
-  }
+/* EVENTS — local device storage */
+function getSavedEvents(){
+try{
+const items=JSON.parse(localStorage.getItem("danny_events")||"[]");
+return Array.isArray(items)?items:[];
+}catch(error){return []}
 }
-
-function saveStored(key,value){
-  try{
-    localStorage.setItem(key,JSON.stringify(value));
-    return true;
-  }catch(error){
-    alert("Could not save. Device storage may be full.");
-    return false;
-  }
-}
-
-function createPost(){
-  const input = document.getElementById("postInput");
-  const content = input.value.trim();
-  if(!content){
-    alert("Write something first.");
-    return;
-  }
-
-  const posts = getStored("danny_posts");
-  posts.unshift({
-    id:Date.now(),
-    text:content,
-    likes:0,
-    date:new Date().toLocaleString()
-  });
-
-  if(saveStored("danny_posts",posts)){
-    input.value = "";
-    renderFeed();
-  }
-}
-
-function likePost(id){
-  const posts = getStored("danny_posts");
-  const post = posts.find(function(item){return item.id === id;});
-  if(post){
-    post.likes++;
-    saveStored("danny_posts",posts);
-    renderFeed();
-  }
-}
-
-function renderFeed(){
-  const feed = document.getElementById("feed");
-  const posts = getStored("danny_posts");
-  feed.innerHTML = "";
-
-  if(posts.length === 0){
-    feed.textContent = "No posts yet. Create your first post!";
-    return;
-  }
-
-  posts.forEach(function(post){
-    const card = document.createElement("div");
-    card.className = "card";
-
-    const content = document.createElement("p");
-    content.textContent = post.text;
-
-    const date = document.createElement("p");
-    date.className = "small";
-    date.textContent = post.date;
-
-    const like = document.createElement("button");
-    like.textContent = "❤️ Like (" + post.likes + ")";
-    like.onclick = function(){likePost(post.id);};
-
-    card.append(content,date,like);
-    feed.appendChild(card);
-  });
-}
-
-/* LOCAL MESSENGER DEMO */
-function sendLocalMessage(){
-  const input = document.getElementById("messageInput");
-  const text = input.value.trim();
-  if(!text) return;
-
-  const messages = getStored("danny_messages");
-  messages.push({text:text,date:new Date().toLocaleString()});
-
-  if(saveStored("danny_messages",messages)){
-    input.value = "";
-    renderMessages();
-  }
-}
-
-function renderMessages(){
-  const list = document.getElementById("messageList");
-  const messages = getStored("danny_messages");
-  list.innerHTML = "";
-
-  if(messages.length === 0){
-    list.textContent = "No messages yet.";
-    return;
-  }
-
-  messages.forEach(function(message){
-    const item = document.createElement("p");
-    item.textContent = "You: " + message.text + " (" + message.date + ")";
-    item.style.marginBottom = "12px";
-    list.appendChild(item);
-  });
-}
-
-/* GROUP DEMO */
-function createGroup(){
-  const input = document.getElementById("groupName");
-  const name = input.value.trim();
-  if(!name) return;
-
-  const groups = getStored("danny_groups");
-  groups.push(name);
-
-  if(saveStored("danny_groups",groups)){
-    input.value = "";
-    renderGroups();
-  }
-}
-
-function renderGroups(){
-  const list = document.getElementById("groupList");
-  list.innerHTML = "";
-  getStored("danny_groups").forEach(function(name){
-    const item = document.createElement("div");
-    item.className = "card";
-    item.textContent = "👥 " + name;
-    list.appendChild(item);
-  });
-}
-
-/* MARKETPLACE DEMO */
-function createMarketItem(){
-  const name = document.getElementById("marketName").value.trim();
-  const description = document.getElementById("marketDescription").value.trim();
-
-  if(!name || !description){
-    alert("Enter product name and description.");
-    return;
-  }
-
-  const items = getStored("danny_market");
-  items.unshift({name:name,description:description});
-
-  if(saveStored("danny_market",items)){
-    document.getElementById("marketName").value = "";
-    document.getElementById("marketDescription").value = "";
-    renderMarket();
-  }
-}
-
-function renderMarket(){
-  const list = document.getElementById("marketList");
-  list.innerHTML = "";
-
-  getStored("danny_market").forEach(function(item){
-    const card = document.createElement("div");
-    card.className = "card";
-
-    const title = document.createElement("h3");
-    title.textContent = item.name;
-
-    const description = document.createElement("p");
-    description.textContent = item.description;
-
-    card.append(title,description);
-    list.appendChild(card);
-  });
-}
-
-/* EVENTS DEMO */
-function createEvent(){
-  const name = document.getElementById("eventName").value.trim();
-  const date = document.getElementById("eventDate").value;
-
-  if(!name || !date){
-    alert("Enter event name and date.");
-    return;
-  }
-
-  const events = getStored("danny_events");
-  events.push({name:name,date:date});
-
-  if(saveStored("danny_events",events)){
-    document.getElementById("eventName").value = "";
-    document.getElementById("eventDate").value = "";
-    renderEvents();
-  }
-}
-
-function renderEvents(){
-  const list = document.getElementById("eventList");
-  list.innerHTML = "";
-
-  getStored("danny_events").forEach(function(event){
-    const card = document.createElement("div");
-    card.className = "card";
-    card.textContent = event.name + " — " + event.date;
-    list.appendChild(card);
-  });
-}
-
-/* LOCAL PROFILE DEMO */
-function saveAccount(){
-  const name = document.getElementById("accountName").value.trim();
-  const email = document.getElementById("accountEmail").value.trim();
-
-  if(!name || !email){
-    alert("Enter your name and email.");
-    return;
-  }
-
-  const profile = {name:name,email:email};
-
-  try{
-    localStorage.setItem("danny_profile",JSON.stringify(profile));
-    document.getElementById("accountStatus").textContent =
-      "Demo profile saved on this device.";
-    loadProfile();
-  }catch(error){
-    alert("Could not save profile.");
-  }
-}
-
-function loadProfile(){
-  try{
-    const profile = JSON.parse(localStorage.getItem("danny_profile") || "null");
-    if(profile){
-      document.getElementById("profileName").textContent = profile.name;
-      document.getElementById("profileEmail").textContent = profile.email;
-    }
-  }catch(error){}
-}
-
-/* INITIALIZE */
-document.addEventListener("DOMContentLoaded",function(){
-  renderFeed();
-  renderMessages();
-  renderGroups();
-  renderMarket();
-  renderEvents();
-  loadProfile();
+function saveEvent(){
+const name=document.getElementById("eventInput").value.trim();
+const date=document.getElementById("eventDate").value;
+const time=document.getElementById("eventTime").value;
+const location=document.getElementById("eventLocation").value.trim();
+const description=document.getElementById("eventDescription").value.trim();
+if(!name)return alert("Enter the event name.");
+const events=getSavedEvents();
+events.unshift({
+id:"event-"+Date.now()+"-"+Math.random().toString(36).slice(2,8),
+name,date,time,location,description,
+createdAt:new Date().toISOString()
 });
+try{
+localStorage.setItem("danny_events",JSON.stringify(events));
+clearEventForm();
+setText("eventStatus","Event saved on this device.");
+renderEvents();
+}catch(error){
+setText("eventStatus","Could not save this event. Device storage may be full or unavailable.");
+}
+}
+function clearEventForm(){
+["eventInput","eventDate","eventTime","eventLocation","eventDescription"].forEach(id=>{
+const field=document.getElementById(id);
+if(field)field.value="";
+});
+}
+function deleteEvent(eventId){
+if(!confirm("Delete this event?"))return;
+const events=getSavedEvents().filter(item=>item.id!==eventId);
+localStorage.setItem("danny_events",JSON.stringify(events));
+renderEvents();
+}
+function renderEvents(){
+const list=document.getElementById("eventList");
+if(!list)return;
+const events=getSavedEvents();
+list.innerHTML="";
+if(!events.length){
+list.textContent="No events saved yet. Create your first event above.";
+return;
+}
+events.forEach(item=>{
+const card=document.createElement("div");
+card.className="event-item";
+const title=document.createElement("h3");
+title.textContent=item.name||"Untitled event";
+card.appendChild(title);
+const when=document.createElement("p");
+when.textContent=[item.date,item.time].filter(Boolean).join(" • ")||"Date and time not set";
+card.appendChild(when);
+if(item.location){
+const place=document.createElement("p");
+place.textContent="📍 "+item.location;
+card.appendChild(place);
+}
+if(item.description){
+const details=document.createElement("p");
+details.textContent=item.description;
+card.appendChild(details);
+}
+const actions=document.createElement("div");
+actions.className="event-actions";
+const promote=document.createElement("button");
+promote.className="secondary";
+promote.textContent="Promote with AI";
+promote.onclick=()=>{
+showPanel("creative");
+setCreativePrompt("Create a professional event announcement, invitation and social media promotion for this event:\nName: "+(item.name||"")+
+"\nDate: "+(item.date||"Not set")+"\nTime: "+(item.time||"Not set")+"\nLocation: "+(item.location||"Not set")+"\nDetails: "+(item.description||""));
+};
+const remove=document.createElement("button");
+remove.className="danger";
+remove.textContent="Delete";
+remove.onclick=()=>deleteEvent(item.id);
+actions.append(promote,remove);
+card.appendChild(actions);
+list.appendChild(card);
+});
+}
 
-document.getElementById("chatInput").addEventListener("keydown",function(event){
-  if(event.key === "Enter" && !event.shiftKey){
-    event.preventDefault();
-    sendDannyMessage();
-  }
+/* LOCAL DEMO MODULES */
+function saveLocalItem(storageKey,inputId,listId){
+const input=document.getElementById(inputId);
+const value=input.value.trim();
+if(!value)return alert("Enter something first.");
+let items=[];
+try{items=JSON.parse(localStorage.getItem("danny_"+storageKey)||"[]");if(!Array.isArray(items))items=[]}catch(e){items=[]}
+items.unshift({text:value,date:new Date().toLocaleString()});
+localStorage.setItem("danny_"+storageKey,JSON.stringify(items));
+input.value="";
+renderLocalItems(storageKey,listId);
+}
+function renderLocalItems(storageKey,listId){
+const list=document.getElementById(listId);
+if(!list)return;
+let items=[];
+try{items=JSON.parse(localStorage.getItem("danny_"+storageKey)||"[]");if(!Array.isArray(items))items=[]}catch(e){items=[]}
+list.innerHTML="";
+items.forEach(item=>{
+const div=document.createElement("div");div.className="card";
+const text=document.createElement("p");text.textContent=item.text;
+const date=document.createElement("p");date.className="small";date.textContent=item.date;
+div.append(text,date);list.appendChild(div);
+});
+}
+
+/* MARKETPLACE */
+function previewMarketPhoto(event){
+const file=event.target.files&&event.target.files[0];
+const preview=document.getElementById("marketPhotoPreview");
+if(!file){preview.classList.add("hidden");return}
+if(!["image/jpeg","image/png","image/webp"].includes(file.type)){alert("Choose a JPG, PNG or WEBP image.");event.target.value="";return}
+if(file.size>MAX_MARKET_IMAGE_SIZE){alert("The product photo must be 5 MB or smaller.");event.target.value="";return}
+if(marketPhotoPreviewURL)URL.revokeObjectURL(marketPhotoPreviewURL);
+marketPhotoPreviewURL=URL.createObjectURL(file);
+preview.src=marketPhotoPreviewURL;preview.classList.remove("hidden");
+}
+function resetMarketForm(){
+editingMarketProductId=null;
+document.getElementById("marketTitle").value="";
+document.getElementById("marketDescription").value="";
+document.getElementById("marketPrice").value="";
+document.getElementById("marketCurrency").value="RWF";
+document.getElementById("marketCategory").value="Other";
+document.getElementById("marketPhoto").value="";
+const preview=document.getElementById("marketPhotoPreview");
+preview.removeAttribute("src");preview.classList.add("hidden");
+if(marketPhotoPreviewURL){URL.revokeObjectURL(marketPhotoPreviewURL);marketPhotoPreviewURL=null}
+document.getElementById("marketFormTitle").textContent="Publish a Product or Service";
+document.getElementById("publishMarketButton").textContent="Publish Listing";
+document.getElementById("cancelMarketEditButton").classList.add("hidden");
+}
+async function publishMarketProduct(){
+if(!dannySupabase||!currentUser)return alert("Please login before publishing a Marketplace listing.");
+const title=document.getElementById("marketTitle").value.trim();
+const description=document.getElementById("marketDescription").value.trim();
+const priceValue=document.getElementById("marketPrice").value;
+const price=Number(priceValue);
+const currency=document.getElementById("marketCurrency").value;
+const category=document.getElementById("marketCategory").value;
+const photoFile=document.getElementById("marketPhoto").files[0];
+if(!title)return alert("Enter a product or service name.");
+if(priceValue===""||!Number.isFinite(price)||price<0)return alert("Enter a valid price of zero or more.");
+if(photoFile&&(!["image/jpeg","image/png","image/webp"].includes(photoFile.type)||photoFile.size>MAX_MARKET_IMAGE_SIZE))return alert("Choose a JPG, PNG or WEBP photo up to 5 MB.");
+const button=document.getElementById("publishMarketButton");
+button.disabled=true;button.textContent="Publishing...";
+setText("marketStatus","Saving your listing. Please wait...");
+let uploadedPath=null;
+const wasEditing=!!editingMarketProductId;
+try{
+let oldProduct=null;
+if(editingMarketProductId){
+oldProduct=marketProductsCache.find(p=>String(p.id)===String(editingMarketProductId));
+if(!oldProduct||oldProduct.seller_id!==currentUser.id)throw new Error("You can only edit your own listing.");
+}
+let imageURL=oldProduct?.image_url||null;
+if(photoFile){
+const ext={"image/jpeg":"jpg","image/png":"png","image/webp":"webp"}[photoFile.type];
+const safeName=photoFile.name.replace(/[^a-zA-Z0-9_-]/g,"_").slice(-60);
+uploadedPath=currentUser.id+"/"+Date.now()+"-"+safeName+"."+ext;
+const {data:uploadData,error:uploadError}=await dannySupabase.storage.from(MARKETPLACE_BUCKET).upload(uploadedPath,photoFile,{cacheControl:"3600",upsert:false,contentType:photoFile.type});
+if(uploadError)throw uploadError;
+const {data:publicData}=dannySupabase.storage.from(MARKETPLACE_BUCKET).getPublicUrl(uploadData.path);
+imageURL=publicData.publicUrl;
+}
+const productData={title,description,price,currency,category,image_url:imageURL,status:"active"};
+let saveResult;
+if(editingMarketProductId){
+saveResult=await dannySupabase.from("market_products").update(productData).eq("id",editingMarketProductId).eq("seller_id",currentUser.id).select();
+}else{
+saveResult=await dannySupabase.from("market_products").insert({...productData,seller_id:currentUser.id}).select();
+}
+if(saveResult.error)throw saveResult.error;
+if(!saveResult.data||!saveResult.data.length)throw new Error("The listing was not saved. Check your Marketplace permissions.");
+setText("marketStatus",wasEditing?"Your listing has been updated.":"Your product or service has been published.");
+resetMarketForm();
+await loadMarketplace();
+}catch(error){
+console.error("Marketplace save error:",error);
+if(uploadedPath)await dannySupabase.storage.from(MARKETPLACE_BUCKET).remove([uploadedPath]);
+setText("marketStatus","Could not save listing: "+(error.message||"Unknown error"));
+alert("Marketplace error: "+(error.message||"Please try again."));
+}finally{
+button.disabled=false;
+button.textContent=editingMarketProductId?"Save Changes":"Publish Listing";
+}
+}
+async function loadMarketplace(){
+const list=document.getElementById("marketList");
+if(!list||!dannySupabase){if(list)list.textContent="Marketplace connection is not ready.";return}
+list.textContent="Loading Marketplace listings...";
+let query=dannySupabase.from("market_products").select("*").order("created_at",{ascending:false}).limit(100);
+if(currentUser)query=query.or("status.eq.active,seller_id.eq."+currentUser.id);
+else query=query.eq("status","active");
+const {data,error}=await query;
+if(error){list.textContent="Could not load Marketplace: "+error.message;setText("marketStatus","Marketplace loading error. Check your Supabase table and policies.");return}
+marketProductsCache=data||[];
+const sellerIds=[...new Set(marketProductsCache.map(p=>p.seller_id).filter(Boolean))];
+let profileMap={};
+if(sellerIds.length){
+const {data:profiles,error:profileError}=await dannySupabase.from("public_profiles").select("user_id,display_name,avatar_url").in("user_id",sellerIds);
+if(!profileError)(profiles||[]).forEach(p=>profileMap[p.user_id]=p);
+}
+window.marketSellerProfiles=profileMap;
+renderMarketplaceProducts(marketProductsCache,profileMap);
+}
+function renderMarketplaceProducts(products,profileMap){
+const list=document.getElementById("marketList");
+if(!list)return;
+list.innerHTML="";
+if(!products||!products.length){list.textContent="No listings found. Be the first to publish a product or service!";return}
+products.forEach(product=>{
+const card=document.createElement("article");card.className="market-product";
+if(product.image_url){
+const img=document.createElement("img");img.className="market-photo";img.src=product.image_url;img.alt=product.title||"Marketplace product";img.loading="lazy";
+img.onerror=()=>img.classList.add("hidden");card.appendChild(img);
+}
+const title=document.createElement("h3");title.textContent=product.title||"Untitled listing";card.appendChild(title);
+const price=document.createElement("p");price.className="market-price";price.textContent=Number(product.price||0).toLocaleString()+" "+(product.currency||"RWF");card.appendChild(price);
+const description=document.createElement("p");description.className="market-description";description.textContent=product.description||"No description provided.";card.appendChild(description);
+const profile=profileMap&&profileMap[product.seller_id];
+const seller=document.createElement("p");seller.className="market-meta";seller.textContent="Seller: "+(profile?.display_name||"DANNY NEXUS USER");card.appendChild(seller);
+const meta=document.createElement("p");meta.className="market-meta";meta.textContent="Category: "+(product.category||"Other")+" • "+(product.created_at?new Date(product.created_at).toLocaleDateString():"");card.appendChild(meta);
+if(product.status!=="active"){const state=document.createElement("p");state.className="market-meta";state.textContent="Status: "+product.status;card.appendChild(state)}
+if(currentUser&&product.seller_id===currentUser.id){
+const actions=document.createElement("div");actions.className="market-actions";
+const edit=groupElement("button","secondary","Edit Listing");edit.onclick=()=>editMarketProduct(product.id);
+const remove=groupElement("button","danger","Delete Listing");remove.onclick=()=>deleteMarketProduct(product.id);
+actions.append(edit,remove);card.appendChild(actions);
+}
+list.appendChild(card);
+});
+}
+function filterMarketplace(){
+const search=(document.getElementById("marketSearch").value||"").trim().toLowerCase();
+const category=document.getElementById("marketFilter").value;
+const filtered=marketProductsCache.filter(p=>{
+const matchesCategory=!category||p.category===category;
+const text=[p.title,p.description,p.category,p.currency].join(" ").toLowerCase();
+return matchesCategory&&text.includes(search);
+});
+const sellerIds=[...new Set(filtered.map(p=>p.seller_id).filter(Boolean))];
+const profileMap={};
+if(window.marketSellerProfiles)sellerIds.forEach(id=>{if(window.marketSellerProfiles[id])profileMap[id]=window.marketSellerProfiles[id]});
+renderMarketplaceProducts(filtered,profileMap);
+}
+async function editMarketProduct(id){
+if(!currentUser)return alert("Please login first.");
+const product=marketProductsCache.find(p=>String(p.id)===String(id));
+if(!product||product.seller_id!==currentUser.id)return alert("You can only edit your own listings.");
+editingMarketProductId=product.id;
+document.getElementById("marketTitle").value=product.title||"";
+document.getElementById("marketDescription").value=product.description||"";
+document.getElementById("marketPrice").value=product.price??0;
+document.getElementById("marketCurrency").value=product.currency||"RWF";
+document.getElementById("marketCategory").value=product.category||"Other";
+document.getElementById("marketPhoto").value="";
+const preview=document.getElementById("marketPhotoPreview");
+if(product.image_url){preview.src=product.image_url;preview.classList.remove("hidden")}else{preview.removeAttribute("src");preview.classList.add("hidden")}
+document.getElementById("marketFormTitle").textContent="Edit Your Listing";
+document.getElementById("publishMarketButton").textContent="Save Changes";
+document.getElementById("cancelMarketEditButton").classList.remove("hidden");
+document.getElementById("marketFormTitle").scrollIntoView({behavior:"smooth",block:"center"});
+}
+async function deleteMarketProduct(id){
+if(!currentUser)return alert("Please login first.");
+const product=marketProductsCache.find(p=>String(p.id)===String(id));
+if(!product||product.seller_id!==currentUser.id)return alert("You can only delete your own listings.");
+if(!confirm("Are you sure you want to delete this listing?"))return;
+setText("marketStatus","Deleting listing...");
+const {data,error}=await dannySupabase.from("market_products").delete().eq("id",id).eq("seller_id",currentUser.id).select("id");
+if(error){setText("marketStatus","Delete failed: "+error.message);return alert(error.message)}
+if(!data||!data.length){setText("marketStatus","The listing was not deleted.");return}
+if(product.image_url){
+try{
+const marker="/storage/v1/object/public/"+MARKETPLACE_BUCKET+"/";
+const index=product.image_url.indexOf(marker);
+if(index>=0){
+const path=decodeURIComponent(product.image_url.substring(index+marker.length).split("?")[0]);
+if(path.startsWith(currentUser.id+"/"))await dannySupabase.storage.from(MARKETPLACE_BUCKET).remove([path]);
+}
+}catch(e){console.warn("Could not remove listing image:",e)}
+}
+setText("marketStatus","Listing deleted successfully.");
+if(String(editingMarketProductId)===String(id))resetMarketForm();
+await loadMarketplace();
+}
+
+/* NOTIFICATIONS */
+function setupNotificationUI(){
+if(document.getElementById("notificationPanel"))return;
+const style=document.createElement("style");
+style.textContent=`
+#notificationBell{position:absolute;right:12px;top:18px;background:#142943;border:1px solid #55c8ff;border-radius:50%;width:43px;height:43px;padding:5px;font-size:19px}
+#notificationBadge{position:absolute;top:-5px;right:-5px;background:#ff405e;color:white;border-radius:20px;padding:2px 6px;font-size:11px}
+.notification-item{background:#142640;border:1px solid #263b57;border-radius:10px;padding:13px;margin:10px 0;cursor:pointer}
+.notification-item.unread{border-left:4px solid #55c8ff}
+.notification-item p{margin:7px 0;overflow-wrap:anywhere}
+.notification-item small{color:#9aabc2}
+`;
+document.head.appendChild(style);
+const bell=document.createElement("button");
+bell.id="notificationBell";
+bell.innerHTML='🔔<span id="notificationBadge" class="hidden">0</span>';
+bell.title="Notifications";
+bell.onclick=()=>showPanel("notifications");
+document.querySelector("header").appendChild(bell);
+const panel=document.createElement("section");
+panel.id="notifications";
+panel.className="panel";
+panel.innerHTML=`
+<button class="secondary" onclick="showPanel('home')">← Home</button>
+<h2>🔔 Notifications</h2>
+<div id="notificationStatus" class="status">Your notifications will appear here.</div>
+<button onclick="loadNotifications()">↻ Refresh</button>
+<button class="secondary" onclick="markAllNotificationsRead()">Mark All as Read</button>
+<div id="notificationList"></div>
+`;
+document.querySelector("main").appendChild(panel);
+}
+async function loadNotifications(){
+const list=document.getElementById("notificationList");
+if(!list)return;
+if(!currentUser||!dannySupabase){
+list.textContent="Please login to view your notifications.";
+setText("notificationStatus","Login to receive notifications.");
+updateNotificationBadge(0);
+return;
+}
+list.textContent="Loading notifications...";
+const {data,error}=await dannySupabase.from("danny_notifications").select("*").eq("recipient_id",currentUser.id).order("created_at",{ascending:false}).limit(100);
+if(error){list.textContent="Could not load notifications: "+error.message;return}
+notificationCache=data||[];
+const unread=notificationCache.filter(n=>!n.is_read).length;
+updateNotificationBadge(unread);
+if(!notificationCache.length){
+list.textContent="You have no notifications yet.";
+setText("notificationStatus","No notifications yet.");
+return;
+}
+const actorIds=[...new Set(notificationCache.map(n=>n.actor_id).filter(Boolean))];
+let profiles=[];
+if(actorIds.length){
+const result=await dannySupabase.from("public_profiles").select("user_id,display_name,avatar_url").in("user_id",actorIds);
+if(!result.error)profiles=result.data||[];
+}
+const profileMap={};
+profiles.forEach(p=>profileMap[p.user_id]=p);
+list.innerHTML="";
+notificationCache.forEach(notification=>{
+const card=document.createElement("div");
+card.className="notification-item"+(notification.is_read?"":" unread");
+const actor=profileMap[notification.actor_id];
+const actorName=actor?.display_name||"Someone";
+const title=document.createElement("strong");
+title.textContent=notification.title||"New notification";
+const body=document.createElement("p");
+body.textContent=notification.body||actorName+" interacted with your DANNY NEXUS account.";
+const date=document.createElement("small");
+date.textContent=notification.created_at?new Date(notification.created_at).toLocaleString():"";
+const state=document.createElement("small");
+state.textContent=notification.is_read?" ✓ Read":" • New";
+card.append(title,body,date,state);
+card.onclick=()=>openNotification(notification);
+list.appendChild(card);
+});
+setText("notificationStatus",unread+" unread notification(s).");
+}
+function updateNotificationBadge(count){
+const badge=document.getElementById("notificationBadge");
+if(!badge)return;
+badge.textContent=count>99?"99+":String(count);
+badge.classList.toggle("hidden",count<=0);
+}
+async function markNotificationRead(notificationId){
+if(!currentUser||!dannySupabase)return;
+const {error}=await dannySupabase.from("danny_notifications").update({is_read:true}).eq("id",notificationId).eq("recipient_id",currentUser.id);
+if(error){console.error("Notification update error:",error);return}
+const item=notificationCache.find(n=>String(n.id)===String(notificationId));
+if(item)item.is_read=true;
+}
+async function markAllNotificationsRead(){
+if(!currentUser||!dannySupabase)return;
+const {error}=await dannySupabase.from("danny_notifications").update({is_read:true}).eq("recipient_id",currentUser.id).eq("is_read",false);
+if(error){alert("Could not mark notifications as read: "+error.message);return}
+await loadNotifications();
+}
+async function openNotification(notification){
+await markNotificationRead(notification.id);
+await loadNotifications();
+const type=notification.notification_type;
+if(type==="post_like"||type==="post_comment"){showPanel("social");return}
+if(type==="private_message"){
+showPanel("messenger");
+if(notification.actor_id&&currentUser&&notification.actor_id!==currentUser.id)await openConversation(notification.actor_id);
+return;
+}
+if(type==="group_message"){
+showPanel("groups");
+if(notification.reference_id){
+await loadGroups();
+const group=groupCache.find(g=>String(g.id)===String(notification.reference_id));
+if(group)await openGroup(group.id);
+}
+return;
+}
+}
+function subscribeNotifications(){
+if(!dannySupabase||!currentUser)return;
+if(notificationChannel){
+dannySupabase.removeChannel(notificationChannel);
+notificationChannel=null;
+}
+notificationChannel=dannySupabase.channel("danny-notifications-"+currentUser.id)
+.on("postgres_changes",{event:"*",schema:"public",table:"danny_notifications",filter:"recipient_id=eq."+currentUser.id},async()=>{await loadNotifications()})
+.subscribe();
+loadNotifications();
+}
+function stopNotifications(){
+if(notificationChannel&&dannySupabase){
+dannySupabase.removeChannel(notificationChannel);
+notificationChannel=null;
+}
+notificationCache=[];
+updateNotificationBadge(0);
+}
+
+/* START APPLICATION */
+document.addEventListener("DOMContentLoaded",async()=>{
+setupNotificationUI();
+await initializeSupabase();
+renderLocalItems("messages","messageList");
+renderEvents();
+await loadGroups();
+await loadMarketplace();
+changeCodingLanguage();
 });
 </script>
-
 </body>
 </html>
